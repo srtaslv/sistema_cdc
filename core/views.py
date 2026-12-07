@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import banco_de_dados, Produto, Categoria, Reserva, Imagem
+from .models import banco_de_dados, Produto, Categoria, Reserva, Imagem, Promocao
 from .forms import banco_de_dadosForm, ReservaForm
 from django.db.models import Prefetch, Q
 from django.views.decorators.http import require_POST
@@ -40,12 +40,15 @@ def cardapio(request):
 
     return render(request, 'cardapio.html', contexto)
 
+<<<<<<< HEAD
 def pagina_fotos(request):
     return render(request, 'fotos.html')
 
 def fotos_clientes(request):
     return render(request, 'fotos_clientes.html')
 
+=======
+>>>>>>> 9f60938a08242b12033d33e01a8a69621551f394
 def pagina_localizacao(request):
     return render (request, 'loc.html')
 
@@ -54,6 +57,9 @@ def pagina_funcionario(request):
         return redirect('inicio_funcionario')
 
     return render(request, 'funcionario.html')
+
+def pagina_fotos(request):
+    return render (request, 'foto_cliente.html')
 
 
 def cardapio_teste(request):
@@ -217,4 +223,75 @@ def fotos_pratos(request):
         contexto
     )
 
+def fcr_promocao(request):
+    lista = Promocao.objects.all().order_by('-id')
 
+    contexto = {
+        'promocoes': lista,
+        'total_promocoes': lista.count(),
+        'total_ativas': lista.filter(ativa=True).count(),
+        'total_ocultas': lista.filter(ativa=False).count(),
+        'promocao_edicao': None,
+    }
+
+    return render(request, 'fcr_promocao.html', contexto)
+
+
+@require_POST
+def adicionar_promocao(request):
+    titulo = request.POST.get('titulo', '')
+    descricao = request.POST.get('descricao', '')
+    data_inicio = request.POST.get('data_inicio') or None
+    data_fim = request.POST.get('data_fim') or None
+    imagem = request.FILES.get('imagem')
+
+    Promocao.objects.create(
+        titulo=titulo,
+        descricao=descricao,
+        data_inicio=data_inicio,
+        data_fim=data_fim,
+        imagem=imagem,
+        ativa=True
+    )
+    return redirect('fcr_promocao')
+
+
+def editar_promocao(request, promocao_id):
+    promocao = get_object_or_404(Promocao, pk=promocao_id)
+
+    if request.method == 'POST':
+        promocao.titulo = request.POST.get('titulo', promocao.titulo)
+        promocao.descricao = request.POST.get('descricao', promocao.descricao)
+        promocao.data_inicio = request.POST.get('data_inicio') or None
+        promocao.data_fim = request.POST.get('data_fim') or None
+
+        if request.FILES.get('imagem'):
+            promocao.imagem = request.FILES.get('imagem')
+
+        promocao.save()
+        return redirect('fcr_promocao')
+
+    lista = Promocao.objects.all().order_by('-id')
+    contexto = {
+        'promocoes': lista,
+        'total_promocoes': lista.count(),
+        'total_ativas': lista.filter(ativa=True).count(),
+        'total_ocultas': lista.filter(ativa=False).count(),
+        'promocao_edicao': promocao,
+    }
+    return render(request, 'fcr_promocao.html', contexto)
+
+
+@require_POST
+def alternar_promocao(request, promocao_id):
+    promocao = get_object_or_404(Promocao, pk=promocao_id)
+    promocao.ativa = not promocao.ativa
+    promocao.save(update_fields=['ativa'])
+    return redirect('fcr_promocao')
+
+
+@require_POST
+def excluir_promocao(request, promocao_id):
+    promocao = get_object_or_404(Promocao, pk=promocao_id)
+    promocao.delete()
+    return redirect('fcr_promocao')

@@ -77,16 +77,20 @@ class Imagem(models.Model):
 
 
 class Promocao(models.Model):
+    titulo = models.CharField(max_length=150, default='')
     descricao = models.TextField()
-
-    imagem_promocao = models.ImageField(
+    imagem = models.ImageField(
         upload_to='promocoes/',
         blank=True,
         null=True
     )
+    data_inicio = models.DateField(null=True, blank=True)
+    data_fim = models.DateField(null=True, blank=True)
+    ativa = models.BooleanField(default=True)
 
     def __str__(self):
-        return self.descricao[:50]
+        return self.titulo or self.descricao[:50]
+
 
 
 class Reserva(models.Model):
@@ -141,6 +145,7 @@ class Gerenciamento(models.Model):
 
     def __str__(self):
         return f"{self.get_acao_display()} - {self.data_acao}"
+
 
 
 # Create your models here.
