@@ -43,6 +43,9 @@ def cardapio(request):
 def pagina_fotos(request):
     return render(request, 'fotos.html')
 
+def fotos_clientes(request):
+    return render(request, 'fotos_clientes.html')
+
 def pagina_localizacao(request):
     return render (request, 'loc.html')
 

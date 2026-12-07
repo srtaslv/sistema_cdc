@@ -18,7 +18,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, pagina_fotos
+from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos
 
 urlpatterns = [ 
     path('reservas/', cadastrar_reserva, name='cadastrar_reserva'),
@@ -37,6 +37,7 @@ urlpatterns = [
     path('funcionario/reservas/<int:reserva_id>/acao/', acao_reserva, name='acao_reserva'),
     path('fotos-pratos/', fotos_pratos, name='fotos_pratos'),
     path('fotos/', pagina_fotos, name='pagina_fotos'),
+    path('fotos_clientes/', fotos_clientes, name='fotos_clientes'),
 
     path('admin/', admin.site.urls),
 ]

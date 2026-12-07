@@ -1,0 +1,371 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fotos dos Clientes | Cabana da Carol</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS DA PAGINA -->
+    <link rel="stylesheet" href="{% static 'css/fotos.css' %}">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABECALHO
+    ====================================== -->
+
+    <header class="header">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <img src="{% static 'img/logo.png' %}"
+                 alt="Logo da Cabana da Carol">
+
+            <div class="texto-logo">
+
+                <h1>Cabana da Carol</h1>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Praia de Amor - Praia da Pipa
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU DE NAVEGACAO -->
+        <nav>
+
+            <a href="{% url 'pagina_inicial' %}">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </a>
+
+            <a href="{% url 'cardapio' %}">
+                <i class="fa-solid fa-utensils"></i>
+                Cardápio Digital
+            </a>
+
+            <a href="{% url 'fotos_clientes' %}" class="ativo">
+                <i class="fa-solid fa-images"></i>
+                Fotos
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-tag"></i>
+                Promoções
+            </a>
+
+            <a href="{% url 'pagina_localizacao' %}">
+                <i class="fa-solid fa-location-dot"></i>
+                Localização
+            </a>
+
+            <a href="{% url 'cadastrar_reserva' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Reservas
+            </a>
+
+            <a href="{% url 'pagina_contatos' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contato
+            </a>
+
+        </nav>
+
+
+        <!-- BOTAO ENTRAR -->
+        <a href="{% url 'pagina_inicial' %}" class="entrar">
+
+            <i class="fa-solid fa-user"></i>
+            Entrar
+
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTEUDO PRINCIPAL
+    ====================================== -->
+
+    <main class="galeria-principal">
+
+        <section class="galeria-conteudo">
+
+
+            <!-- TITULO DA GALERIA -->
+
+            <div class="titulo-galeria">
+
+                <span class="enfeite">〰</span>
+
+                <div class="texto-titulo">
+
+                    <h2>Nossa Galeria de Fotos</h2>
+
+                    <p>
+                        Olha só essa seleção de sabores, drinks e momentos especiais da Cabana!
+                        <br>
+                        Aqui você encontra um pouco do que te espera por aqui
+                        <span>♥</span>
+                    </p>
+
+                </div>
+
+                <i class="fa-regular fa-sun sol-galeria"></i>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="filtros-galeria">
+
+                <a href="#todas" class="filtro ativo">Todos</a>
+
+                <a href="#pratos" class="filtro">Pratos</a>
+
+                <a href="#drinks" class="filtro">Drinks</a>
+
+                <a href="#petiscos" class="filtro">Petiscos</a>
+
+                <a href="#ambiente" class="filtro">Ambiente</a>
+
+            </div>
+
+
+            <!-- GRADE DE FOTOGRAFIAS -->
+
+            <div class="grade-fotos" id="todas">
+
+
+                <!-- FOTO 1 -->
+
+                <article class="foto-card" id="drinks">
+
+                    <img src="{% static 'img/galeria/drink_tropical.jpg' %}"
+                         alt="Drink tropical servido na praia">
+
+                    <div class="foto-legenda">
+
+                        <h3>Drink tropical</h3>
+
+                        <p>
+                            Refrescante, colorido e perfeito para curtir a praia.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOTO 2 -->
+
+                <article class="foto-card" id="petiscos">
+
+                    <img src="{% static 'img/galeria/petiscos_cabana.jpg' %}"
+                         alt="Petiscos da Cabana acompanhados de fritas e molhos">
+
+                    <div class="foto-legenda">
+
+                        <h3>Petiscos da Cabana</h3>
+
+                        <p>
+                            Porções crocantes acompanhadas de fritas, salada e molhos.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOTO 3 -->
+
+                <article class="foto-card">
+
+                    <img src="{% static 'img/galeria/cerveja_gelada.jpg' %}"
+                         alt="Petiscos e bebida gelada com vista para o mar">
+
+                    <div class="foto-legenda">
+
+                        <h3>Cerveja gelada</h3>
+
+                        <p>
+                            O acompanhamento perfeito para um dia de sol.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOTO 4 -->
+
+                <article class="foto-card" id="pratos">
+
+                    <img src="{% static 'img/galeria/salada_especial.jpg' %}"
+                         alt="Salada especial da Cabana">
+
+                    <div class="foto-legenda">
+
+                        <h3>Salada especial</h3>
+
+                        <p>
+                            Leve, fresca e cheia de sabor.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOTO 5 -->
+
+                <article class="foto-card">
+
+                    <img src="{% static 'img/galeria/drink_sem_alcool.jpg' %}"
+                         alt="Drink sem álcool servido na praia">
+
+                    <div class="foto-legenda">
+
+                        <h3>Drink sem álcool</h3>
+
+                        <p>
+                            Muito sabor e todo o frescor do mar.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOTO 6 -->
+
+                <article class="foto-card">
+
+                    <img src="{% static 'img/galeria/camarao_empanado.jpg' %}"
+                         alt="Camarão empanado acompanhado de molho">
+
+                    <div class="foto-legenda">
+
+                        <h3>Camarão empanado</h3>
+
+                        <p>
+                            Crocante por fora, suculento por dentro.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         RODAPE
+    ====================================== -->
+
+    <footer class="rodape-localizacao">
+
+
+        <!-- LOCALIZACAO -->
+
+        <div class="informacao">
+
+            <div class="icone-footer local">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="texto-footer">
+
+                <h4>Onde estamos</h4>
+
+                <p>
+                    Praia de Amor
+                    <br>
+                    Praia da Pipa/RN
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="separador"></div>
+
+
+        <!-- INSTAGRAM -->
+
+        <div class="informacao">
+
+            <div class="icone-footer instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+
+            <div class="texto-footer">
+
+                <h4>Siga nosso Instagram</h4>
+
+                <p>
+                    @cabanadacarolbeachbarpipa
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="separador"></div>
+
+
+        <!-- WHATSAPP -->
+
+        <div class="informacao">
+
+            <div class="icone-footer whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <div class="texto-footer">
+
+                <h4>Fale conosco</h4>
+
+                <p>
+                    (84) 98151-2346 - Cecília
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </footer>
+
+</body>
+</html>
