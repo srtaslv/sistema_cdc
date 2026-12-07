@@ -1,0 +1,548 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Promoções - Cabana da Carol</title>
+
+    <link rel="stylesheet" href="{% static 'css/fcr_promocao.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="estrutura-painel">
+
+    <!-- MENU LATERAL -->
+    <aside class="menu-lateral">
+
+        <div class="identidade-marca">
+
+            <img src="{% static 'img/logo.png' %}"
+                 alt="Logo da Cabana da Carol">
+
+            <h2>Cabana da Carol</h2>
+
+            <p>Praia do Amor</p>
+
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <nav class="navegacao">
+
+            <a href="{% url 'inicio_funcionario' %}" class="item-menu">
+                <i class="fa-solid fa-house"></i>
+                <span>Painel</span>
+            </a>
+
+            <a href="#funcionarios" class="item-menu">
+                <i class="fa-solid fa-users"></i>
+                <span>Funcionários</span>
+            </a>
+
+            <a href="{% url 'reserva_funcionario' %}" class="item-menu">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Reservas</span>
+            </a>
+
+            <a href="#cardapio" class="item-menu">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Cardápio</span>
+            </a>
+
+            <a href="{% url 'fotos_pratos' %}" class="item-menu">
+                <i class="fa-solid fa-images"></i>
+                <span>Fotos dos Pratos</span>
+            </a>
+
+            <a href="{% url 'promocoes' %}" class="item-menu ativo">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Promoções</span>
+            </a>
+
+        </nav>
+
+        <!-- RODAPÉ -->
+        <div class="rodape-menu">
+
+            <i class="fa-solid fa-umbrella-beach"></i>
+
+            <p>Sistema CDC</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- CABEÇALHO -->
+        <header class="cabecalho">
+
+            <div class="titulo-cabecalho">
+                <h1>Painel do Funcionário</h1>
+            </div>
+
+            <div class="acoes-cabecalho">
+
+                <a href="#funcionarios" class="botao-funcionarios">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Funcionários</span>
+                </a>
+
+                <a href="{% url 'pagina_inicial' %}" class="botao-sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair</span>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTEÚDO DE PROMOÇÕES -->
+        <section class="area-promocoes">
+
+            <!-- TÍTULO -->
+            <div class="titulo-pagina">
+
+                <div class="titulo-texto">
+
+                    <h2>
+                        <i class="fa-solid fa-bullhorn"></i>
+                        Promoções
+                    </h2>
+
+                    <p>
+                        Adicione, edite, oculte ou remova as promoções
+                        da Cabana da Carol.
+                    </p>
+
+                </div>
+
+                <a href="#formulario-promocao" class="botao-nova-promocao">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Nova Promoção
+
+                </a>
+
+            </div>
+
+
+            <!-- INDICADORES -->
+            <div class="indicadores">
+
+                <div class="indicador">
+                    <span>Todas as promoções</span>
+                    <strong>{{ total_promocoes|default:0 }}</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Promoções ativas</span>
+                    <strong>{{ total_ativas|default:0 }}</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Promoções ocultas</span>
+                    <strong>{{ total_ocultas|default:0 }}</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ORGANIZAÇÃO DA TELA -->
+            <div class="conteudo-promocoes">
+
+
+                <!-- LISTA DE PROMOÇÕES -->
+                <section class="lista-promocoes">
+
+                    <div class="subtitulo-lista">
+
+                        <h3>Promoções cadastradas</h3>
+
+                        <span>
+                            {{ total_promocoes|default:0 }} promoções
+                        </span>
+
+                    </div>
+
+
+                    <div class="grade-promocoes">
+
+                        {% for promocao in promocoes %}
+
+                        <article class="cartao-promocao">
+
+                            <!-- IMAGEM -->
+                            <div class="imagem-promocao">
+
+                                {% if promocao.imagem %}
+
+                                    <img src="{{ promocao.imagem.url }}"
+                                         alt="{{ promocao.titulo }}">
+
+                                {% else %}
+
+                                    <div class="imagem-sem-foto">
+                                        <i class="fa-regular fa-image"></i>
+                                        <span>Sem imagem</span>
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- SITUAÇÃO -->
+                                {% if promocao.ativa %}
+
+                                    <span class="status status-ativa">
+                                        Ativa
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-oculta">
+                                        Oculta
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- INFORMAÇÕES -->
+                            <div class="informacoes-promocao">
+
+                                <h4>{{ promocao.titulo }}</h4>
+
+                                <p>{{ promocao.descricao }}</p>
+
+                                <div class="validade-promocao">
+
+                                    <i class="fa-regular fa-calendar-days"></i>
+
+                                    <span>
+                                        Válida de
+                                        {{ promocao.data_inicio|date:"d/m/Y" }}
+                                        até
+                                        {{ promocao.data_fim|date:"d/m/Y" }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- AÇÕES -->
+                            <div class="acoes-promocao">
+
+                                <a href="{% url 'editar_promocao' promocao.id %}"
+                                   class="acao editar">
+
+                                    <i class="fa-solid fa-pen"></i>
+                                    Editar
+
+                                </a>
+
+
+                                <form method="POST"
+                                      action="{% url 'alternar_promocao' promocao.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="acao ocultar">
+
+                                        {% if promocao.ativa %}
+
+                                            <i class="fa-solid fa-eye-slash"></i>
+                                            Ocultar
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-eye"></i>
+                                            Mostrar
+
+                                        {% endif %}
+
+                                    </button>
+
+                                </form>
+
+
+                                <form method="POST"
+                                      action="{% url 'excluir_promocao' promocao.id %}"
+                                      onsubmit="return confirm('Deseja realmente excluir esta promoção?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="acao remover">
+
+                                        <i class="fa-solid fa-trash"></i>
+                                        Remover
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                        {% empty %}
+
+                        <div class="mensagem-vazia">
+
+                            <i class="fa-solid fa-bullhorn"></i>
+
+                            <h3>Nenhuma promoção cadastrada</h3>
+
+                            <p>
+                                Clique em Nova Promoção para adicionar
+                                a primeira promoção da barraca.
+                            </p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORMULÁRIO DE CADASTRO E EDIÇÃO -->
+                <aside class="painel-formulario" id="formulario-promocao">
+
+                    <div class="cabecalho-formulario">
+
+                        <h3>
+
+                            {% if promocao_edicao %}
+
+                                <i class="fa-solid fa-pen"></i>
+                                Editar Promoção
+
+                            {% else %}
+
+                                <i class="fa-solid fa-plus-circle"></i>
+                                Nova Promoção
+
+                            {% endif %}
+
+                        </h3>
+
+                        {% if promocao_edicao %}
+
+                            <a href="{% url 'promocoes' %}" class="fechar-formulario">
+                                <i class="fa-solid fa-xmark"></i>
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <form method="POST"
+                          enctype="multipart/form-data"
+                          action="{% if promocao_edicao %}{% url 'editar_promocao' promocao_edicao.id %}{% else %}{% url 'adicionar_promocao' %}{% endif %}"
+                          class="formulario-promocao">
+
+                        {% csrf_token %}
+
+
+                        <!-- IMAGEM -->
+                        <div class="campo-formulario">
+
+                            <label for="imagem">
+                                Imagem da promoção
+                            </label>
+
+                            {% if promocao_edicao and promocao_edicao.imagem %}
+
+                                <img src="{{ promocao_edicao.imagem.url }}"
+                                     class="imagem-atual"
+                                     alt="Imagem atual da promoção">
+
+                            {% else %}
+
+                                <div class="previsualizacao-imagem">
+                                    <i class="fa-regular fa-image"></i>
+                                    <span>Imagem da promoção</span>
+                                </div>
+
+                            {% endif %}
+
+                            <input type="file"
+                                   id="imagem"
+                                   name="imagem"
+                                   accept="image/png,image/jpeg,image/webp"
+                                   {% if not promocao_edicao %}required{% endif %}>
+
+                            <small>JPG, PNG ou WEBP.</small>
+
+                        </div>
+
+
+                        <!-- TÍTULO -->
+                        <div class="campo-formulario">
+
+                            <label for="titulo">
+                                Título da promoção
+                            </label>
+
+                            <input type="text"
+                                   id="titulo"
+                                   name="titulo"
+                                   maxlength="60"
+                                   placeholder="Ex: Combo Praia"
+                                   value="{{ promocao_edicao.titulo|default:'' }}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- DESCRIÇÃO -->
+                        <div class="campo-formulario">
+
+                            <label for="descricao">
+                                Descrição
+                            </label>
+
+                            <textarea id="descricao"
+                                      name="descricao"
+                                      maxlength="500"
+                                      rows="4"
+                                      placeholder="Descreva os detalhes da promoção..."
+                                      required>{{ promocao_edicao.descricao|default:'' }}</textarea>
+
+                        </div>
+
+
+                        <!-- DATAS -->
+                        <div class="campo-formulario">
+
+                            <label>
+                                <i class="fa-regular fa-calendar-days"></i>
+                                Período de disponibilidade
+                            </label>
+
+                            <div class="campos-datas">
+
+                                <div>
+
+                                    <label for="data_inicio">
+                                        Data de início
+                                    </label>
+
+                                    <input type="date"
+                                           id="data_inicio"
+                                           name="data_inicio"
+                                           value="{{ promocao_edicao.data_inicio|date:'Y-m-d' }}"
+                                           required>
+
+                                </div>
+
+                                <div>
+
+                                    <label for="data_fim">
+                                        Data de fim
+                                    </label>
+
+                                    <input type="date"
+                                           id="data_fim"
+                                           name="data_fim"
+                                           value="{{ promocao_edicao.data_fim|date:'Y-m-d' }}"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- VISIBILIDADE -->
+                        <div class="campo-formulario">
+
+                            <label>
+                                <i class="fa-solid fa-eye"></i>
+                                Visibilidade da promoção
+                            </label>
+
+                            <label class="opcao-visibilidade">
+
+                                <input type="checkbox"
+                                       name="ativa"
+                                       value="on"
+                                       {% if not promocao_edicao or promocao_edicao.ativa %}checked{% endif %}>
+
+                                <span>
+                                    Promoção ativa
+                                    <small>
+                                        Aparecerá na página de promoções dos clientes.
+                                    </small>
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- BOTÕES -->
+                        <div class="botoes-formulario">
+
+                            <button type="submit" class="botao-salvar">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                {% if promocao_edicao %}
+                                    Salvar Alterações
+                                {% else %}
+                                    Cadastrar Promoção
+                                {% endif %}
+
+                            </button>
+
+                            {% if promocao_edicao %}
+
+                                <a href="{% url 'promocoes' %}"
+                                   class="botao-cancelar">
+
+                                    Cancelar
+
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </form>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

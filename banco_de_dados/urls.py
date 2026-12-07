@@ -1,24 +1,15 @@
-"""
-URL configuration for bancodedados project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, pagina_fotos
+from core.views import (
+    listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos,
+    cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste,
+    cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario,
+    reserva_funcionario, acao_reserva, fotos_pratos, pagina_fotos,
+    fcr_promocao, adicionar_promocao, editar_promocao,
+    alternar_promocao, excluir_promocao
+)
 
 urlpatterns = [ 
     path('reservas/', cadastrar_reserva, name='cadastrar_reserva'),
@@ -37,6 +28,11 @@ urlpatterns = [
     path('funcionario/reservas/<int:reserva_id>/acao/', acao_reserva, name='acao_reserva'),
     path('fotos-pratos/', fotos_pratos, name='fotos_pratos'),
     path('fotos/', pagina_fotos, name='pagina_fotos'),
+    path('funcionario_promocao/', fcr_promocao, name='fcr_promocao'),
+    path('funcionario_promocao/adicionar/', adicionar_promocao, name='adicionar_promocao'),
+    path('funcionario_promocao/editar/<int:promocao_id>/', editar_promocao, name='editar_promocao'),
+    path('funcionario_promocao/alternar/<int:promocao_id>/', alternar_promocao, name='alternar_promocao'),
+    path('funcionario_promocao/excluir/<int:promocao_id>/', excluir_promocao, name='excluir_promocao'),
 
     path('admin/', admin.site.urls),
 ]
