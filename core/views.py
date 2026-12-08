@@ -40,15 +40,12 @@ def cardapio(request):
 
     return render(request, 'cardapio.html', contexto)
 
-<<<<<<< HEAD
 def pagina_fotos(request):
     return render(request, 'fotos.html')
 
 def fotos_clientes(request):
     return render(request, 'fotos_clientes.html')
 
-=======
->>>>>>> 9f60938a08242b12033d33e01a8a69621551f394
 def pagina_localizacao(request):
     return render (request, 'loc.html')
 
