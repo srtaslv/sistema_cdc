@@ -41,7 +41,7 @@ def cardapio(request):
     return render(request, 'cardapio.html', contexto)
 
 def pagina_fotos(request):
-    return render(request, 'fotos.html')
+    return render(request, 'fotos_clientes.html')
 
 def fotos_clientes(request):
     return render(request, 'fotos_clientes.html')
