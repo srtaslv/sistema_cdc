@@ -1,0 +1,62 @@
+[1mdiff --git a/banco_de_dados/urls.py b/banco_de_dados/urls.py[m
+[1mindex e25b905..b9796fd 100644[m
+[1m--- a/banco_de_dados/urls.py[m
+[1m+++ b/banco_de_dados/urls.py[m
+[36m@@ -2,18 +2,14 @@[m [mfrom django.conf import settings[m
+ from django.conf.urls.static import static[m
+ from django.contrib import admin[m
+ from django.urls import path[m
+[31m-<<<<<<< HEAD[m
+ from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos[m
+[31m-=======[m
+ from core.views import ([m
+     listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos,[m
+     cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste,[m
+     cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario,[m
+     reserva_funcionario, acao_reserva, fotos_pratos, pagina_fotos,[m
+     fcr_promocao, adicionar_promocao, editar_promocao,[m
+[31m-    alternar_promocao, excluir_promocao[m
+[31m-)[m
+[31m->>>>>>> 9f60938a08242b12033d33e01a8a69621551f394[m
+[32m+[m[32m    alternar_promocao, excluir_promocao)[m
+ [m
+ urlpatterns = [ [m
+     path('reservas/', cadastrar_reserva, name='cadastrar_reserva'),[m
+[36m@@ -31,17 +27,14 @@[m [murlpatterns = [[m
+     path('funcionario/reservas/', reserva_funcionario, name='reserva_funcionario'),[m
+     path('funcionario/reservas/<int:reserva_id>/acao/', acao_reserva, name='acao_reserva'),[m
+     path('fotos-pratos/', fotos_pratos, name='fotos_pratos'),[m
+[31m-<<<<<<< HEAD[m
+     path('fotos/', pagina_fotos, name='pagina_fotos'),[m
+     path('fotos_clientes/', fotos_clientes, name='fotos_clientes'),[m
+[31m-=======[m
+     path('fotos/', pagina_fotos, name='foto_cliente'),[m
+     path('funcionario_promocao/', fcr_promocao, name='fcr_promocao'),[m
+     path('funcionario_promocao/adicionar/', adicionar_promocao, name='adicionar_promocao'),[m
+     path('funcionario_promocao/editar/<int:promocao_id>/', editar_promocao, name='editar_promocao'),[m
+     path('funcionario_promocao/alternar/<int:promocao_id>/', alternar_promocao, name='alternar_promocao'),[m
+     path('funcionario_promocao/excluir/<int:promocao_id>/', excluir_promocao, name='excluir_promocao'),[m
+[31m->>>>>>> 9f60938a08242b12033d33e01a8a69621551f394[m
+ [m
+     path('admin/', admin.site.urls),[m
+ ][m
+[1mdiff --git a/core/views.py b/core/views.py[m
+[1mindex 3919090..2a236c6 100644[m
+[1m--- a/core/views.py[m
+[1m+++ b/core/views.py[m
+[36m@@ -40,15 +40,12 @@[m [mdef cardapio(request):[m
+ [m
+     return render(request, 'cardapio.html', contexto)[m
+ [m
+[31m-<<<<<<< HEAD[m
+ def pagina_fotos(request):[m
+     return render(request, 'fotos.html')[m
+ [m
+ def fotos_clientes(request):[m
+     return render(request, 'fotos_clientes.html')[m
+ [m
+[31m-=======[m
+[31m->>>>>>> 9f60938a08242b12033d33e01a8a69621551f394[m
+ def pagina_localizacao(request):[m
+     return render (request, 'loc.html')[m
+ [m
