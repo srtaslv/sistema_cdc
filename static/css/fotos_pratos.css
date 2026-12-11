@@ -206,6 +206,7 @@ body {
     flex: 1;
     min-width: 0;
     padding: 28px 32px;
+    font-family: 'Pacifico', cursive;
 }
 
 .titulo-pagina {
@@ -213,10 +214,11 @@ body {
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
+    font-family: 'DM Sans', sans-serif;
 }
 
 .titulo-pagina h2 {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Pacifico', cursive;
     font-size: 48px;
     font-weight: normal;
 }
@@ -318,6 +320,7 @@ body {
     line-height: 1.5;
     margin: 0 6px 15px;
     flex: 1;
+    font-family: "Montserrat", sans-serif;
 }
 
 .acoes {
@@ -690,5 +693,10 @@ body {
 
 .rodape-menu p {
     margin: 5px 0 0;
+}
+
+.titulo-com-icone span {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
 }
 
