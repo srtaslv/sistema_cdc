@@ -446,7 +446,7 @@ a {
 .rodape-localizacao {
     width: 100%;
 
-    min-height: 94px;
+    min-height: 40px;
 
     display: flex;
     align-items: center;

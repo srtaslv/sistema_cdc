@@ -69,6 +69,8 @@ def pagina_funcionario(request):
 
     return render(request, 'funcionario.html')
 
+def add_e_ret_funcionario(request):
+    return render(request, 'add_e_ret_funcionario.html')
 
 def cardapio_teste(request):
     categorias = Categoria.objects.filter(

@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -31,6 +30,7 @@ from core.views import (
     adicionar_produto,
     editar_produto,
     excluir_produto,
+    add_e_ret_funcionario,
 )
 
 
@@ -72,6 +72,15 @@ urlpatterns = [
     path('funcionario/', pagina_funcionario, name='pagina_funcionario'),
 
     path('pagina-func/', inicio_funcionario, name='inicio_funcionario'),
+
+
+    # GERENCIAMENTO DE FUNCIONÁRIOS
+
+    path(
+        'funcionario/gerenciar/',
+        add_e_ret_funcionario,
+        name='add_e_ret_funcionario'
+    ),
 
 
     # GERENCIAMENTO DE RESERVAS
