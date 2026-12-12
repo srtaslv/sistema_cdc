@@ -33,7 +33,7 @@ urlpatterns = [
     path('funcionario_promocao/editar/<int:promocao_id>/', editar_promocao, name='editar_promocao'),
     path('funcionario_promocao/alternar/<int:promocao_id>/', alternar_promocao, name='alternar_promocao'),
     path('funcionario_promocao/excluir/<int:promocao_id>/', excluir_promocao, name='excluir_promocao'),
-
+    path('funcionario/gerenciar/', add_e_ret_funcionario, name='add_e_ret_funcionario'),
     path('admin/', admin.site.urls),
 ]
 
