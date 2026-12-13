@@ -10,15 +10,113 @@
     "model": "core.categoria",
     "pk": 2,
     "fields": {
-        "nome_categoria": "Refei��es"
+        "nome_categoria": "Refeições"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 3,
+    "fields": {
+        "nome_categoria": "Saladas"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 4,
+    "fields": {
+        "nome_categoria": "Massas Individuais"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 5,
+    "fields": {
+        "nome_categoria": "Caldos e Ensopados"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 6,
+    "fields": {
+        "nome_categoria": "Porções Extras"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 7,
+    "fields": {
+        "nome_categoria": "Petiscos"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 8,
+    "fields": {
+        "nome_categoria": "Cervejas de 600ml"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 9,
+    "fields": {
+        "nome_categoria": "Cervejas long neck"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 10,
+    "fields": {
+        "nome_categoria": "Vinhos e Espumantes"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 11,
+    "fields": {
+        "nome_categoria": "Sucos"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 12,
+    "fields": {
+        "nome_categoria": "Drinks"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 13,
+    "fields": {
+        "nome_categoria": "Combos Especiais"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 14,
+    "fields": {
+        "nome_categoria": "Doses e Shots"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 15,
+    "fields": {
+        "nome_categoria": "Bebidas sem Álcool e Adicionais"
+    }
+},
+{
+    "model": "core.categoria",
+    "pk": 16,
+    "fields": {
+        "nome_categoria": "Outros Serviços"
     }
 },
 {
     "model": "core.produto",
     "pk": 5,
     "fields": {
-        "descricao": "Camar�o com casca",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Camarão com casca",
+        "detalhes": "",
         "valor_produto": "158.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -29,8 +127,8 @@
     "model": "core.produto",
     "pk": 6,
     "fields": {
-        "descricao": "Camar�o sem casca",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Camarão sem casca",
+        "detalhes": "",
         "valor_produto": "164.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -41,8 +139,8 @@
     "model": "core.produto",
     "pk": 7,
     "fields": {
-        "descricao": "Camar�o � milanesa",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Camarão à milanesa",
+        "detalhes": "",
         "valor_produto": "169.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -53,8 +151,8 @@
     "model": "core.produto",
     "pk": 8,
     "fields": {
-        "descricao": "Isca de peixe � milanesa",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Isca de peixe à milanesa",
+        "detalhes": "",
         "valor_produto": "169.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -66,7 +164,7 @@
     "pk": 9,
     "fields": {
         "descricao": "Posta de peixe",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "detalhes": "",
         "valor_produto": "164.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -78,7 +176,7 @@
     "pk": 10,
     "fields": {
         "descricao": "Peixe inteiro",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "detalhes": "",
         "valor_produto": null,
         "preco_sob_consulta": true,
         "disponivel": true,
@@ -89,8 +187,8 @@
     "model": "core.produto",
     "pk": 11,
     "fields": {
-        "descricao": "Mist�o do Mar",
-        "detalhes": "(Peixe, camar�o e lula � milanesa)\r\nAcompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Mistão do Mar",
+        "detalhes": "",
         "valor_produto": "204.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -101,8 +199,8 @@
     "model": "core.produto",
     "pk": 12,
     "fields": {
-        "descricao": "Mist�o do Mar Grelhado",
-        "detalhes": "(Peixe, camar�o e lula � milanesa)\r\nAcompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Mistão do Mar Grelhado",
+        "detalhes": "",
         "valor_produto": "199.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -113,8 +211,8 @@
     "model": "core.produto",
     "pk": 13,
     "fields": {
-        "descricao": "Peixada com Camar�o",
-        "detalhes": "(Peixe cozido no leite de coco)\r\nAcompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Peixada com Camarão",
+        "detalhes": "",
         "valor_produto": "194.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -125,8 +223,8 @@
     "model": "core.produto",
     "pk": 14,
     "fields": {
-        "descricao": "Mist�o da Terra",
-        "detalhes": "(Frango, carne de sol e calabresa)\r\nAcompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Mistão da Terra",
+        "detalhes": "",
         "valor_produto": "195.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -138,7 +236,7 @@
     "pk": 15,
     "fields": {
         "descricao": "Carne de Sol",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "detalhes": "",
         "valor_produto": "158.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -149,8 +247,8 @@
     "model": "core.produto",
     "pk": 16,
     "fields": {
-        "descricao": "Fil� de Frango Frito ou Grelhado",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Filé de Frango Frito ou Grelhado",
+        "detalhes": "",
         "valor_produto": "145.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -161,8 +259,8 @@
     "model": "core.produto",
     "pk": 17,
     "fields": {
-        "descricao": "Fil� de Frango � Milanesa",
-        "detalhes": "Acompanha arroz, macaxeira ou fritas e salada.",
+        "descricao": "Filé de Frango à Milanesa",
+        "detalhes": "",
         "valor_produto": "155.00",
         "preco_sob_consulta": false,
         "disponivel": true,
@@ -174,11 +272,1523 @@
     "pk": 18,
     "fields": {
         "descricao": "Vegetariano",
-        "detalhes": "(Queijo coalho � milanesa ou grelhado)\r\nAcompanha arroz, macaxeira ou fritas e salada.",
+        "detalhes": "",
         "valor_produto": "155.00",
         "preco_sob_consulta": false,
         "disponivel": true,
         "categoria": 2
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 19,
+    "fields": {
+        "descricao": "Salada simples",
+        "detalhes": "",
+        "valor_produto": "45.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 3
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 20,
+    "fields": {
+        "descricao": "Salada de frango",
+        "detalhes": "",
+        "valor_produto": "60.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 3
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 21,
+    "fields": {
+        "descricao": "Salada de camarão",
+        "detalhes": "",
+        "valor_produto": "70.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 3
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 22,
+    "fields": {
+        "descricao": "Massa Grano Duro com Molho de Tomate Caseiro e Camarões",
+        "detalhes": "",
+        "valor_produto": "80.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 4
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 23,
+    "fields": {
+        "descricao": "Fettuccine Grano Duro com Molho de Tomate Caseiro",
+        "detalhes": "",
+        "valor_produto": "60.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 4
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 24,
+    "fields": {
+        "descricao": "Ensopado de Camarão",
+        "detalhes": "",
+        "valor_produto": "71.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 5
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 25,
+    "fields": {
+        "descricao": "Caldo individual de Camarão ou Peixe",
+        "detalhes": "",
+        "valor_produto": "45.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 5
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 26,
+    "fields": {
+        "descricao": "Ensopado de Peixe",
+        "detalhes": "",
+        "valor_produto": "71.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 5
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 27,
+    "fields": {
+        "descricao": "Caldo de Feijão",
+        "detalhes": "",
+        "valor_produto": "37.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 5
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 28,
+    "fields": {
+        "descricao": "Feijão/Arroz",
+        "detalhes": "",
+        "valor_produto": "20.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 29,
+    "fields": {
+        "descricao": "Pirão",
+        "detalhes": "",
+        "valor_produto": "28.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 30,
+    "fields": {
+        "descricao": "Legumes cozidos",
+        "detalhes": "",
+        "valor_produto": "24.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 31,
+    "fields": {
+        "descricao": "Macaxeira frita",
+        "detalhes": "",
+        "valor_produto": "33.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 32,
+    "fields": {
+        "descricao": "Macaxeira cozida",
+        "detalhes": "",
+        "valor_produto": "27.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 33,
+    "fields": {
+        "descricao": "Purê",
+        "detalhes": "",
+        "valor_produto": "27.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 34,
+    "fields": {
+        "descricao": "Batata grelhada",
+        "detalhes": "",
+        "valor_produto": "24.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 35,
+    "fields": {
+        "descricao": "Batata frita",
+        "detalhes": "",
+        "valor_produto": "33.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 36,
+    "fields": {
+        "descricao": "Farofa de banana",
+        "detalhes": "",
+        "valor_produto": "21.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 37,
+    "fields": {
+        "descricao": "Pão",
+        "detalhes": "",
+        "valor_produto": "13.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 6
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 38,
+    "fields": {
+        "descricao": "Camarão à milanesa com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "124.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 39,
+    "fields": {
+        "descricao": "Camarão sem casca com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "120.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 40,
+    "fields": {
+        "descricao": "Lula à milanesa com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "124.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 41,
+    "fields": {
+        "descricao": "Carne de sol com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "120.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 42,
+    "fields": {
+        "descricao": "Calabresa acebolada com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "93.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 43,
+    "fields": {
+        "descricao": "Peixe inteiro com Macaxeira",
+        "detalhes": "",
+        "valor_produto": null,
+        "preco_sob_consulta": true,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 44,
+    "fields": {
+        "descricao": "Queijo à milanesa com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "82.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 45,
+    "fields": {
+        "descricao": "Frango empanado recheado com Queijo e com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "130.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 46,
+    "fields": {
+        "descricao": "Peixe com Camarões e com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "155.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 47,
+    "fields": {
+        "descricao": "Camarão com casca e com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "117.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 48,
+    "fields": {
+        "descricao": "Isca de Peixe com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "117.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 49,
+    "fields": {
+        "descricao": "Posta de filé de Peixe com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "120.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 50,
+    "fields": {
+        "descricao": "Frango frito à milanesa com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "120.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 51,
+    "fields": {
+        "descricao": "Azeitonas, Queijo e Salame",
+        "detalhes": "",
+        "valor_produto": "93.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 52,
+    "fields": {
+        "descricao": "Caranguejo",
+        "detalhes": "",
+        "valor_produto": null,
+        "preco_sob_consulta": true,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 53,
+    "fields": {
+        "descricao": "Mistão do Mar com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "162.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 54,
+    "fields": {
+        "descricao": "Mistão da Terra com Macaxeira",
+        "detalhes": "",
+        "valor_produto": "162.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 7
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 55,
+    "fields": {
+        "descricao": "Heineken",
+        "detalhes": "",
+        "valor_produto": "26.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 56,
+    "fields": {
+        "descricao": "Devassa",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 57,
+    "fields": {
+        "descricao": "Brahma",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 58,
+    "fields": {
+        "descricao": "Brahma Duplo Malte",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 59,
+    "fields": {
+        "descricao": "Stella",
+        "detalhes": "",
+        "valor_produto": "25.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 60,
+    "fields": {
+        "descricao": "Budweiser",
+        "detalhes": "",
+        "valor_produto": "22.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 61,
+    "fields": {
+        "descricao": "Amstel",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 62,
+    "fields": {
+        "descricao": "Skol",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 63,
+    "fields": {
+        "descricao": "Petra",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 64,
+    "fields": {
+        "descricao": "Original",
+        "detalhes": "",
+        "valor_produto": "25.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 65,
+    "fields": {
+        "descricao": "Spaten",
+        "detalhes": "",
+        "valor_produto": "22.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 8
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 66,
+    "fields": {
+        "descricao": "Heineken",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 67,
+    "fields": {
+        "descricao": "Amstel Ultra",
+        "detalhes": "",
+        "valor_produto": "16.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 68,
+    "fields": {
+        "descricao": "Corona",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 69,
+    "fields": {
+        "descricao": "Praya",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 70,
+    "fields": {
+        "descricao": "Stella",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 71,
+    "fields": {
+        "descricao": "Cerveja artesanal",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 9
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 72,
+    "fields": {
+        "descricao": "Espumante Chandon",
+        "detalhes": "",
+        "valor_produto": "171.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 10
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 73,
+    "fields": {
+        "descricao": "Vinho",
+        "detalhes": "",
+        "valor_produto": "101.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 10
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 74,
+    "fields": {
+        "descricao": "Espumante Nacional",
+        "detalhes": "",
+        "valor_produto": "101.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 10
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 75,
+    "fields": {
+        "descricao": "Suco de 1 Fruta",
+        "detalhes": "",
+        "valor_produto": "16.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 11
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 76,
+    "fields": {
+        "descricao": "Sucos especiais",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 11
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 77,
+    "fields": {
+        "descricao": "Sucos mistos",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 11
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 78,
+    "fields": {
+        "descricao": "Suco com leite",
+        "detalhes": "",
+        "valor_produto": "21.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 11
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 79,
+    "fields": {
+        "descricao": "Caipirinha de Pitu / 51",
+        "detalhes": "",
+        "valor_produto": "19.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 80,
+    "fields": {
+        "descricao": "Caipiroska de Orloff / Smirnoff",
+        "detalhes": "",
+        "valor_produto": "29.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 81,
+    "fields": {
+        "descricao": "Caipisaquê",
+        "detalhes": "",
+        "valor_produto": "35.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 82,
+    "fields": {
+        "descricao": "Hula-Hula com Absolut",
+        "detalhes": "",
+        "valor_produto": "46.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 83,
+    "fields": {
+        "descricao": "Piña colada",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 84,
+    "fields": {
+        "descricao": "Hi-Fi",
+        "detalhes": "",
+        "valor_produto": "31.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 85,
+    "fields": {
+        "descricao": "Coco-Loco com Absolut",
+        "detalhes": "",
+        "valor_produto": "46.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 86,
+    "fields": {
+        "descricao": "Batida de 2 Frutas",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 87,
+    "fields": {
+        "descricao": "Caipifruta de 1 Fruta com Absolut",
+        "detalhes": "",
+        "valor_produto": "39.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 88,
+    "fields": {
+        "descricao": "Caipifruta de Abacaxi / Limão / Hortelã",
+        "detalhes": "",
+        "valor_produto": "38.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 89,
+    "fields": {
+        "descricao": "Caipifruta de Manga com Maracujá",
+        "detalhes": "",
+        "valor_produto": "37.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 90,
+    "fields": {
+        "descricao": "Cozumel",
+        "detalhes": "",
+        "valor_produto": "27.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 91,
+    "fields": {
+        "descricao": "Daikiry",
+        "detalhes": "",
+        "valor_produto": "34.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 92,
+    "fields": {
+        "descricao": "Sex on the beach",
+        "detalhes": "",
+        "valor_produto": "35.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 93,
+    "fields": {
+        "descricao": "Gin tônica nacional",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 94,
+    "fields": {
+        "descricao": "Gin tônica importado",
+        "detalhes": "",
+        "valor_produto": "44.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 95,
+    "fields": {
+        "descricao": "Negroni",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 96,
+    "fields": {
+        "descricao": "Mimosa",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 97,
+    "fields": {
+        "descricao": "Da Biruta",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 98,
+    "fields": {
+        "descricao": "Caipirinha especial",
+        "detalhes": "",
+        "valor_produto": "25.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 99,
+    "fields": {
+        "descricao": "Caipiroska de tequila",
+        "detalhes": "",
+        "valor_produto": "34.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 100,
+    "fields": {
+        "descricao": "Hula-hula",
+        "detalhes": "",
+        "valor_produto": "39.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 101,
+    "fields": {
+        "descricao": "Hula-hula sem álcool",
+        "detalhes": "",
+        "valor_produto": "33.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 102,
+    "fields": {
+        "descricao": "Cuba libre",
+        "detalhes": "",
+        "valor_produto": "29.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 103,
+    "fields": {
+        "descricao": "Coco-loco",
+        "detalhes": "",
+        "valor_produto": "39.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 104,
+    "fields": {
+        "descricao": "Batida de 1 Fruta",
+        "detalhes": "",
+        "valor_produto": "33.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 105,
+    "fields": {
+        "descricao": "Caipifruta de 1 Fruta",
+        "detalhes": "",
+        "valor_produto": "35.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 106,
+    "fields": {
+        "descricao": "Caipifruta de Kiwi / Limão / Hortelã",
+        "detalhes": "",
+        "valor_produto": "38.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 107,
+    "fields": {
+        "descricao": "Caipifruta de Morango com Maracujá",
+        "detalhes": "",
+        "valor_produto": "37.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 108,
+    "fields": {
+        "descricao": "Caipifruta mista com Absolut",
+        "detalhes": "",
+        "valor_produto": "43.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 109,
+    "fields": {
+        "descricao": "Mojito",
+        "detalhes": "",
+        "valor_produto": "34.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 110,
+    "fields": {
+        "descricao": "Margarita frozen",
+        "detalhes": "",
+        "valor_produto": "35.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 111,
+    "fields": {
+        "descricao": "Tropical gin nacional",
+        "detalhes": "",
+        "valor_produto": "37.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 112,
+    "fields": {
+        "descricao": "Tropical gin importado",
+        "detalhes": "",
+        "valor_produto": "44.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 113,
+    "fields": {
+        "descricao": "Aperol spritz",
+        "detalhes": "",
+        "valor_produto": "40.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 114,
+    "fields": {
+        "descricao": "Tangiroska",
+        "detalhes": "",
+        "valor_produto": "36.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 115,
+    "fields": {
+        "descricao": "Tequila sunrise",
+        "detalhes": "",
+        "valor_produto": "37.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 12
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 116,
+    "fields": {
+        "descricao": "1 Smirnoff + 4 Red Bulls",
+        "detalhes": "",
+        "valor_produto": "216.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 13
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 117,
+    "fields": {
+        "descricao": "1 gin Tanqueray + 4 Red Bulls",
+        "detalhes": "",
+        "valor_produto": "311.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 13
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 118,
+    "fields": {
+        "descricao": "1 Red Label + 4 Red Bulls",
+        "detalhes": "",
+        "valor_produto": "206.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 13
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 119,
+    "fields": {
+        "descricao": "1 Absolut + 4 Red Bulls",
+        "detalhes": "",
+        "valor_produto": "291.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 13
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 120,
+    "fields": {
+        "descricao": "Saquê",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 121,
+    "fields": {
+        "descricao": "Gin nacional",
+        "detalhes": "",
+        "valor_produto": "24.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 122,
+    "fields": {
+        "descricao": "Cachaça especial",
+        "detalhes": "",
+        "valor_produto": "15.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 123,
+    "fields": {
+        "descricao": "Absolut",
+        "detalhes": "",
+        "valor_produto": "23.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 124,
+    "fields": {
+        "descricao": "Campari",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 125,
+    "fields": {
+        "descricao": "Red Label",
+        "detalhes": "",
+        "valor_produto": "24.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 126,
+    "fields": {
+        "descricao": "Jack Daniel's",
+        "detalhes": "",
+        "valor_produto": "29.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 127,
+    "fields": {
+        "descricao": "Gin importado",
+        "detalhes": "",
+        "valor_produto": "30.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 128,
+    "fields": {
+        "descricao": "Cachaça (Pitu / 51 / Caranguejo)",
+        "detalhes": "",
+        "valor_produto": "13.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 129,
+    "fields": {
+        "descricao": "Smirnoff / Orloff",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 130,
+    "fields": {
+        "descricao": "Rum Bacardi",
+        "detalhes": "",
+        "valor_produto": "18.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 131,
+    "fields": {
+        "descricao": "Tequila",
+        "detalhes": "",
+        "valor_produto": "24.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 132,
+    "fields": {
+        "descricao": "Black Label",
+        "detalhes": "",
+        "valor_produto": "29.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 133,
+    "fields": {
+        "descricao": "Aperol",
+        "detalhes": "",
+        "valor_produto": "20.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 14
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 134,
+    "fields": {
+        "descricao": "Água sem gás",
+        "detalhes": "",
+        "valor_produto": "8.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 135,
+    "fields": {
+        "descricao": "Tônica",
+        "detalhes": "",
+        "valor_produto": "12.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 136,
+    "fields": {
+        "descricao": "Coco",
+        "detalhes": "",
+        "valor_produto": "10.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 137,
+    "fields": {
+        "descricao": "Refrigerante lata",
+        "detalhes": "",
+        "valor_produto": "10.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 138,
+    "fields": {
+        "descricao": "Copo com gelo grande",
+        "detalhes": "",
+        "valor_produto": "4.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 139,
+    "fields": {
+        "descricao": "Água com gás",
+        "detalhes": "",
+        "valor_produto": "9.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 140,
+    "fields": {
+        "descricao": "Energético",
+        "detalhes": "",
+        "valor_produto": "17.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 141,
+    "fields": {
+        "descricao": "Fys",
+        "detalhes": "",
+        "valor_produto": "7.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 142,
+    "fields": {
+        "descricao": "Coca-Cola 1 litro",
+        "detalhes": "",
+        "valor_produto": "20.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 143,
+    "fields": {
+        "descricao": "Limão espremido",
+        "detalhes": "",
+        "valor_produto": "4.00",
+        "preco_sob_consulta": false,
+        "disponivel": true,
+        "categoria": 15
+    }
+},
+{
+    "model": "core.produto",
+    "pk": 144,
+    "fields": {
+        "descricao": "Aluguel de pranchas de surfe",
+        "detalhes": "",
+        "valor_produto": null,
+        "preco_sob_consulta": true,
+        "disponivel": true,
+        "categoria": 16
     }
 }
 ]
