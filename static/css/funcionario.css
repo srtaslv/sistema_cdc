@@ -527,3 +527,26 @@ header {
         display: none;
     }
 }
+
+/* LINK ESQUECI MINHA SENHA */
+
+.esqueci-minha-senha {
+    width: 100%;
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 18px;
+}
+
+.esqueci-minha-senha a {
+    color: #d4680f;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.esqueci-minha-senha a:hover {
+    color: #b95608;
+    text-decoration: underline;
+}

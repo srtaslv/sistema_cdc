@@ -146,6 +146,31 @@ class Gerenciamento(models.Model):
     def __str__(self):
         return f"{self.get_acao_display()} - {self.data_acao}"
 
+class Funcionario(models.Model):
 
+    CARGOS = [
+        ('atendente', 'Atendente'),
+        ('cozinheiro', 'Cozinheiro'),
+        ('gerente', 'Gerente'),
+        ('outro', 'Outro'),
+    ]
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='funcionario'
+    )
+
+    cargo = models.CharField(
+        max_length=30,
+        choices=CARGOS,
+        default='atendente'
+    )
+
+    def __str__(self):
+        return (
+            self.usuario.get_full_name()
+            or self.usuario.username
+        )
 
 # Create your models here.

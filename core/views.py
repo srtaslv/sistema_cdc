@@ -1,3 +1,18 @@
+from django.contrib.auth import (
+    authenticate,
+    login,
+    logout,
+    get_user_model
+)
+
+from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.db import transaction, IntegrityError
+from .models import Funcionario
+
+User = get_user_model()
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import banco_de_dados, Produto, Categoria, Reserva, Imagem, Promocao
 from .forms import banco_de_dadosForm, ReservaForm
@@ -50,10 +65,39 @@ def pagina_localizacao(request):
     return render (request, 'loc.html')
 
 def pagina_funcionario(request):
+
     if request.method == 'POST':
-        return redirect('inicio_funcionario')
+
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        usuario = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if usuario is not None and usuario.is_active:
+
+            if (
+                usuario.is_superuser
+                or Funcionario.objects.filter(
+                    usuario=usuario
+                ).exists()
+            ):
+                login(request, usuario)
+
+                return redirect('inicio_funcionario')
+
+        messages.error(
+            request,
+            'Usuário ou senha inválidos.'
+        )
 
     return render(request, 'funcionario.html')
+
+def esqueci_senha(request):
+    return render(request, 'esqueci_senha.html')
 
 def add_e_ret_funcionario(request):
     return render(request, 'add_e_ret_funcionario.html')

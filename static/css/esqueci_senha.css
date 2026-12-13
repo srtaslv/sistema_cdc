@@ -1,0 +1,296 @@
+/* =========================================
+   CONFIGURACAO GERAL
+========================================= */
+
+.pagina-recuperacao {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    overflow-x: hidden;
+
+    font-family: "Montserrat", sans-serif;
+}
+
+
+/* =========================================
+   CABECALHO
+========================================= */
+
+.pagina-recuperacao .header {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   AREA PRINCIPAL
+========================================= */
+
+.pagina-recuperacao .funcionario-principal {
+    flex: 1;
+
+    width: 100%;
+    min-height: 70vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 48px 20px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 35, 55, 0.12),
+            rgba(0, 35, 55, 0.12)
+        ),
+        url("../img/praia.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   CARTAO DE RECUPERACAO
+========================================= */
+
+.pagina-recuperacao .funcionario-cartao {
+    width: 100%;
+    max-width: 390px;
+
+    margin: 0 auto;
+    padding: 30px 28px 34px;
+
+    background-color: #fffdfb;
+
+    border: 1px solid #eadfd6;
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* LOGOTIPO */
+
+.pagina-recuperacao .funcionario-logo {
+    width: 88px;
+    height: 88px;
+
+    object-fit: contain;
+
+    margin-bottom: 18px;
+}
+
+
+/* TITULO */
+
+.pagina-recuperacao .funcionario-cartao h2 {
+    color: #48291f;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    line-height: 1.3;
+    text-align: center;
+}
+
+
+/* FORMULARIO */
+
+.pagina-recuperacao .funcionario-formulario {
+    width: 100%;
+    margin-top: 26px;
+}
+
+.pagina-recuperacao .funcionario-campo {
+    margin-bottom: 20px;
+}
+
+.pagina-recuperacao .funcionario-entrada {
+    width: 100%;
+    min-height: 48px;
+}
+
+.pagina-recuperacao .funcionario-entrada input {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* BOTAO REDEFINIR SENHA */
+
+.pagina-recuperacao .funcionario-botao {
+    width: 100%;
+    min-height: 46px;
+
+    background-color: #e65300;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.pagina-recuperacao .funcionario-botao:hover {
+    background-color: #c94700;
+}
+
+
+/* RODAPE */
+
+.pagina-recuperacao .rodape-localizacao {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - NOTEBOOKS E TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pagina-recuperacao .header {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .pagina-recuperacao .header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .pagina-recuperacao .funcionario-principal {
+        padding: 40px 20px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .pagina-recuperacao .header {
+        flex-direction: column;
+        align-items: center;
+
+        padding: 15px 12px;
+        gap: 15px;
+    }
+
+    .pagina-recuperacao .logo {
+        justify-content: center;
+    }
+
+    .pagina-recuperacao .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .pagina-recuperacao .logo h1 {
+        font-size: 22px;
+    }
+
+    .pagina-recuperacao .header nav {
+        width: 100%;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 12px 15px;
+    }
+
+    .pagina-recuperacao .header nav a {
+        font-size: 12px;
+    }
+
+    .pagina-recuperacao .entrar {
+        justify-content: center;
+    }
+
+    .pagina-recuperacao .funcionario-principal {
+        min-height: auto;
+        padding: 35px 16px;
+    }
+
+    .pagina-recuperacao .funcionario-cartao {
+        width: 100%;
+        max-width: 390px;
+
+        padding: 25px 22px;
+    }
+
+    .pagina-recuperacao .funcionario-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .pagina-recuperacao .funcionario-cartao h2 {
+        font-size: 21px;
+    }
+
+    .pagina-recuperacao .funcionario-entrada input {
+        font-size: 16px;
+    }
+
+    .pagina-recuperacao .rodape-localizacao {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .pagina-recuperacao .rodape-localizacao .separador {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .pagina-recuperacao .funcionario-principal {
+        padding: 25px 12px;
+    }
+
+    .pagina-recuperacao .funcionario-cartao {
+        padding: 22px 16px;
+    }
+
+    .pagina-recuperacao .funcionario-cartao h2 {
+        font-size: 19px;
+    }
+
+    .pagina-recuperacao .logo h1 {
+        font-size: 20px;
+    }
+
+    .pagina-recuperacao .logo p {
+        font-size: 9px;
+    }
+
+    .pagina-recuperacao .funcionario-entrada {
+        padding: 0 10px;
+        gap: 8px;
+    }
+}
+

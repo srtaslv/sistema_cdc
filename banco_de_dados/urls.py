@@ -2,7 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos
+from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos, add_e_ret_funcionario, esqueci_senha
 from core.views import (
     listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos,
     cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste,
@@ -16,6 +16,7 @@ urlpatterns = [
     path('reserva-sucesso/', reserva_sucesso, name='reserva_sucesso'),
     path('cardapio-teste/', cardapio_teste, name='cardapio_teste'),
     path('funcionario/', pagina_funcionario, name='pagina_funcionario'),
+    path('esqueci-senha/', esqueci_senha, name='esqueci_senha'),
     path('contatos/', pagina_contatos, name='pagina_contatos'),
     path('', pagina_inicial, name='pagina_inicial'),   
     path('cardapio/', cardapio, name='cardapio'),
