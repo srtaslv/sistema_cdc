@@ -102,6 +102,40 @@ def esqueci_senha(request):
     return render(request, 'esqueci_senha.html')
 
 
+# PERMISSÕES DE GERENCIAMENTO DE FUNCIONÁRIOS
+
+def pode_gerenciar_funcionario(usuario, funcionario):
+
+    if not usuario.is_authenticated or not usuario.is_active:
+        return False
+
+    # IMPEDIR O GERENCIAMENTO DA PRÓPRIA CONTA
+
+    if usuario.pk == funcionario.usuario_id:
+        return False
+
+    # PROTEGER CONTAS DE SUPERUSUÁRIOS
+
+    if funcionario.usuario.is_superuser:
+        return False
+
+    # PERMISSÕES DO ADMINISTRADOR
+
+    if usuario.is_superuser:
+        return True
+
+    # PROTEGER GERENTES E USUÁRIOS ADMINISTRATIVOS
+
+    if funcionario.cargo == 'gerente' or funcionario.usuario.is_staff:
+        return False
+
+    # PERMISSÕES DO GERENTE
+
+    return Funcionario.objects.filter(
+        usuario=usuario,
+        cargo='gerente'
+    ).exists()
+
 @login_required(login_url='pagina_funcionario')
 def add_e_ret_funcionario(request):
 
@@ -211,7 +245,9 @@ def add_e_ret_funcionario(request):
 
         try:
             novo_usuario.full_clean(
-                exclude=['password']
+                exclude=['password'],
+                validate_unique=False
+
             )
 
         except ValidationError as erro:
@@ -278,6 +314,215 @@ def add_e_ret_funcionario(request):
 
         return redirect('add_e_ret_funcionario')
 
+
+    # EDITAR DADOS DO FUNCIONÁRIO
+
+    if (
+        request.method == 'POST'
+        and request.POST.get('acao') == 'editar'
+    ):
+
+        funcionario_id = request.POST.get('funcionario_id')
+
+        try:
+            funcionario_id = int(funcionario_id)
+
+            if funcionario_id <= 0:
+                return redirect('add_e_ret_funcionario')
+
+        except (ValueError, TypeError):
+            return redirect('add_e_ret_funcionario')
+
+        funcionario = get_object_or_404(
+            Funcionario.objects.select_related('usuario'),
+            pk=funcionario_id
+        )
+
+        # VERIFICAR PERMISSÕES
+
+        if not pode_gerenciar_funcionario(usuario, funcionario):
+
+            messages.error(
+                request,
+                'Você não tem permissão para editar esse funcionário.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect('add_e_ret_funcionario')
+
+        # RECEBER OS DADOS DO FORMULÁRIO
+
+        nome = request.POST.get('nome', '').strip()
+        username = request.POST.get('usuario', '').strip()
+        cargo = request.POST.get('cargo', '')
+        ativo = request.POST.get('ativo') == 'on'
+
+        erros = []
+
+        # VALIDAR CAMPOS OBRIGATÓRIOS
+
+        if not nome or not username or not cargo:
+
+            erros.append(
+                'Preencha todos os campos obrigatórios.'
+            )
+
+        # VALIDAR CARGOS PERMITIDOS
+
+        cargos_permitidos = [
+            'atendente',
+            'cozinheiro',
+            'outro'
+        ]
+
+        if usuario.is_superuser:
+            cargos_permitidos.append('gerente')
+
+        if cargo not in cargos_permitidos:
+
+            erros.append(
+                'Você não tem permissão para atribuir esse cargo.'
+            )
+
+        # VERIFICAR USUÁRIO DUPLICADO
+
+        if User.objects.filter(
+            username__iexact=username
+        ).exclude(
+            pk=funcionario.usuario_id
+        ).exists():
+
+            erros.append(
+                'Esse nome de usuário já está cadastrado.'
+            )
+
+        # SEPARAR NOME E SOBRENOME
+
+        partes_nome = nome.split(maxsplit=1)
+
+        usuario_editado = funcionario.usuario
+
+        usuario_editado.first_name = (
+            partes_nome[0] if partes_nome else ''
+        )
+
+        usuario_editado.last_name = (
+            partes_nome[1]
+            if len(partes_nome) > 1
+            else ''
+        )
+
+        usuario_editado.username = username
+        usuario_editado.is_active = ativo
+
+        # VALIDAR OS DADOS
+
+        try:
+
+            usuario_editado.full_clean(
+                exclude=['password'],
+                validate_unique=False
+            )
+
+        except ValidationError as erro:
+
+            erros.extend(erro.messages)
+
+        # ENDEREÇO DO FUNCIONÁRIO SELECIONADO
+
+        endereco_edicao = (
+            reverse('add_e_ret_funcionario')
+            + f'?funcionario={funcionario.pk}'
+        )
+
+        # EXIBIR ERROS
+
+        if erros:
+
+            for erro in erros:
+
+                messages.error(
+                    request,
+                    erro,
+                    extra_tags='gerenciamento'
+                )
+
+            return redirect(endereco_edicao)
+
+        # SALVAR ALTERAÇÕES
+
+        try:
+
+            with transaction.atomic():
+
+                usuario_editado.save(
+                    update_fields=[
+                        'first_name',
+                        'last_name',
+                        'username',
+                        'is_active'
+                    ]
+                )
+
+                funcionario.cargo = cargo
+
+                funcionario.save(
+                    update_fields=['cargo']
+                )
+
+        except IntegrityError:
+
+            messages.error(
+                request,
+                'Não foi possível salvar as alterações.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect(endereco_edicao)
+
+        # ALTERAÇÕES REALIZADAS COM SUCESSO
+
+        messages.success(
+            request,
+            'Dados do funcionário atualizados com sucesso!'
+        )
+
+        return redirect(endereco_edicao)
+
+    # SELECIONAR FUNCIONÁRIO PARA EDIÇÃO
+
+    funcionario_id = request.GET.get('funcionario')
+
+    funcionario_selecionado = None
+
+    if funcionario_id:
+
+        try:
+            funcionario_id = int(funcionario_id)
+
+            if funcionario_id <= 0:
+                return redirect('add_e_ret_funcionario')
+
+        except (ValueError, TypeError):
+            return redirect('add_e_ret_funcionario')
+
+        funcionario_selecionado = get_object_or_404(
+            Funcionario.objects.select_related('usuario'),
+            pk=funcionario_id
+        )
+
+        if not pode_gerenciar_funcionario(
+            usuario,
+            funcionario_selecionado
+        ):
+
+            messages.error(
+                request,
+                'Você não tem permissão para gerenciar esse funcionário.'
+            )
+
+            return redirect('add_e_ret_funcionario')
+
     # LISTAR FUNCIONÁRIOS CADASTRADOS
 
     funcionarios = Funcionario.objects.select_related(
@@ -290,6 +535,7 @@ def add_e_ret_funcionario(request):
 
     contexto = {
         'funcionarios': funcionarios,
+        'funcionario_selecionado': funcionario_selecionado,
     }
 
     return render(

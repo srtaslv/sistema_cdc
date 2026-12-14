@@ -227,11 +227,13 @@
 
                                             <div class="acoes-tabela">
 
-                                                <button type="button"
-                                                        class="acao-editar"
-                                                        title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
+                                               
+                                                <a href="{% url 'add_e_ret_funcionario' %}?funcionario={{ funcionario.id }}"
+                                                    class="acao-editar"
+                                                    title="Editar">
+                                                        <i class="fa-solid fa-pen"></i>
+                                                </a>
+
 
                                                 <button type="button"
                                                         class="acao-senha"
@@ -292,7 +294,8 @@
                                 <input type="text"
                                        id="nome"
                                        name="nome"
-                                       placeholder="Nome do funcionário">
+                                       placeholder="Nome do funcionário"
+                                        value="{{ funcionario_selecionado.usuario.get_full_name|default:'' }}">
 
                             </div>
 
@@ -303,7 +306,8 @@
                                 <input type="text"
                                        id="usuario"
                                        name="usuario"
-                                       placeholder="Nome de usuário">
+                                       placeholder="Nome de usuário"
+                                       value="{{ funcionario_selecionado.usuario.username|default:'' }}">
 
                             </div>
 
@@ -404,6 +408,18 @@
         <p class="modal-descricao">
             Preencha os dados abaixo para cadastrar um novo funcionário.
         </p>
+
+        <!-- MENSAGENS DE ERRO -->
+{% if messages %}
+    {% for message in messages %}
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+            <div class="mensagem-sistema mensagem-erro" role="alert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>{{ message }}</span>
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
 
         <form method="POST"
               action="{% url 'add_e_ret_funcionario' %}">
@@ -514,14 +530,15 @@
                     Cancelar
                 </a>
 
+               
                 <button type="submit"
-                        class="modal-confirmar"
-                        disabled>
+                        class="modal-confirmar">
 
                     <i class="fa-solid fa-user-plus"></i>
                     Cadastrar Funcionário
 
                 </button>
+
 
             </div>
 

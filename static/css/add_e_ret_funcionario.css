@@ -1089,3 +1089,51 @@ tbody tr:hover {
         width: 100%;
     }
 }
+
+
+/* =========================================
+   MENSAGENS DE SUCESSO E ERRO
+========================================= */
+
+.mensagem-sistema {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-sistema i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* MENSAGEM DE SUCESSO */
+
+.mensagem-sucesso {
+    background-color: #e7f3e2;
+    border-color: #b9d7ad;
+    color: #3f6935;
+}
+
+/* MENSAGEM DE ERRO */
+
+.mensagem-erro {
+    background-color: #fce8e8;
+    border-color: #e8b4b4;
+    color: #b52d36;
+}
+
+/* MENSAGENS DENTRO DO MODAL */
+
+.modal-cadastro .mensagem-sistema {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+}
