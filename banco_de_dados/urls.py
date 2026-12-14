@@ -2,7 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos, add_e_ret_funcionario, esqueci_senha
+from core.views import listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos, cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste, cadastrar_reserva, reserva_sucesso, promocoes, inicio_funcionario, reserva_funcionario, acao_reserva, fotos_pratos, fotos_clientes, pagina_fotos, add_e_ret_funcionario, esqueci_senha, fcr_cardapio
 from core.views import (
     listar_tabelas, cadastrar_bdd, pagina_inicial, pagina_contatos,
     cardapio, pagina_localizacao, pagina_funcionario, cardapio_teste,
@@ -27,6 +27,7 @@ urlpatterns = [
     path('pagina-func/', inicio_funcionario, name='inicio_funcionario'),
     path('funcionario/reservas/', reserva_funcionario, name='reserva_funcionario'),
     path('funcionario/reservas/<int:reserva_id>/acao/', acao_reserva, name='acao_reserva'),
+    path('funcionario/cardapio/', fcr_cardapio, name='fcr_cardapio'),
     path('fotos-pratos/', fotos_pratos, name='fotos_pratos'),
     path('fotos/', pagina_fotos, name='fotos_clientes'),
     path('funcionario_promocao/', fcr_promocao, name='fcr_promocao'),

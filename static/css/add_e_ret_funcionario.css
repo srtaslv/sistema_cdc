@@ -828,3 +828,264 @@ tbody tr:hover {
         line-height: 1.5;
     }
 }
+
+
+/* ========================================= */
+/* MODAL DE CADASTRO DE FUNCIONÁRIOS          */
+/* ========================================= */
+
+.modal-cadastro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(23, 38, 48, 0.65);
+}
+
+
+/* ABRIR MODAL SEM JAVASCRIPT */
+
+.modal-cadastro:target {
+    display: flex;
+}
+
+
+/* CONTEÚDO DO MODAL */
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+
+    padding: 28px;
+
+    overflow-y: auto;
+
+    background-color: #fffdf9;
+
+    border: 1px solid #e3d7c8;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+/* CABEÇALHO DO MODAL */
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.modal-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #4b2c20;
+}
+
+.modal-titulo i {
+    font-size: 25px;
+}
+
+.modal-titulo h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* BOTÃO FECHAR */
+
+.modal-fechar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    color: #666666;
+    font-size: 21px;
+
+    transition: 0.2s;
+}
+
+.modal-fechar:hover {
+    background-color: #f2e9dd;
+    color: #4b2c20;
+}
+
+
+/* DESCRIÇÃO */
+
+.modal-descricao {
+    margin-bottom: 25px;
+
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* CAMPO DE SELEÇÃO DO CARGO */
+
+.modal-cadastro .campo-formulario select {
+    width: 100%;
+    height: 43px;
+
+    padding: 0 13px;
+
+    border: 1px solid #ded6cd;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #555555;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.modal-cadastro .campo-formulario select:focus {
+    border-color: #d4680f;
+    box-shadow: 0 0 4px rgba(212, 104, 15, 0.2);
+}
+
+
+/* STATUS DO FUNCIONÁRIO */
+
+.campo-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 20px 0;
+
+    color: #3e3027;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.campo-status input {
+    width: 17px;
+    height: 17px;
+
+    accent-color: #d4680f;
+
+    cursor: pointer;
+}
+
+
+/* BOTÕES DO MODAL */
+
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e9dfd2;
+}
+
+.modal-cancelar,
+.modal-confirmar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    min-height: 43px;
+    padding: 12px 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+/* BOTÃO CANCELAR */
+
+.modal-cancelar {
+    border: 1px solid #ded6cd;
+
+    background-color: transparent;
+    color: #555555;
+}
+
+.modal-cancelar:hover {
+    background-color: #f2e9dd;
+}
+
+
+/* BOTÃO CADASTRAR */
+
+.modal-confirmar {
+    border: none;
+
+    background-color: #d4680f;
+    color: #ffffff;
+}
+
+.modal-confirmar:hover {
+    background-color: #b95608;
+}
+
+.modal-confirmar:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* RESPONSIVIDADE DO MODAL */
+
+@media (max-width: 600px) {
+
+    .modal-cadastro {
+        padding: 12px;
+    }
+
+    .modal-conteudo {
+        padding: 20px;
+        max-height: 94vh;
+    }
+
+    .modal-titulo h2 {
+        font-size: 17px;
+    }
+
+    .modal-titulo i {
+        font-size: 21px;
+    }
+
+    .modal-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .modal-cancelar,
+    .modal-confirmar {
+        width: 100%;
+    }
+}

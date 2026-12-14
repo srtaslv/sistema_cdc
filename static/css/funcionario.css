@@ -1,4 +1,7 @@
-/* CONFIGURACAO GERAL */
+
+/* =========================================
+   CONFIGURACAO GERAL
+========================================= */
 
 * {
     margin: 0;
@@ -8,14 +11,20 @@
 
 html {
     width: 100%;
+    min-height: 100%;
 }
 
-body {
+body.pagina-login-funcionario {
     width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
     font-family: "Montserrat", sans-serif;
     background-color: #ffffff;
-    overflow-x: hidden;
 }
 
 a {
@@ -23,46 +32,38 @@ a {
 }
 
 
+/* =========================================
+   CABECALHO
+========================================= */
 
-/* NOME DA CABANA */
-header {
+.pagina-login-funcionario .header {
     width: 100%;
     min-height: 90px;
+    height: auto;
+    flex-shrink: 0;
+
     background-color: #ffffff;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 25px;
+    gap: 20px;
+    padding: 12px 25px;
+
+    position: relative;
     overflow: visible;
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     border-bottom: 1px solid #817a7a;
 }
 
-.header h1 {
-    font-family: 'Pacifico', cursive;
-    font-size: 28px;
-    color: #d4680f;
-}
-
-.header p {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    color: #555555;
-    margin-top: 3px;
-}
-
 .logo {
     display: flex;
     align-items: center;
     gap: 8px;
-   flex-shrink: 0;
+    flex-shrink: 0;
 }
-
 
 .logo img {
     width: 60px;
@@ -71,66 +72,61 @@ header {
     flex-shrink: 0;
 }
 
-.logo h1 {
+.texto-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.header .logo h1 {
     font-family: "Pacifico", cursive;
     font-size: 25px;
     font-weight: 400;
     color: #4b2c20;
 }
 
-.logo p {
+.header .logo p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
     font-family: "Montserrat", sans-serif;
     font-size: 10px;
     font-weight: 600;
     color: #444;
-}
 
-.texto-logo {
-    display: flex;
-    flex-direction: column;
+    margin-top: 3px;
 }
 
 
+/* =========================================
+   MENU DE NAVEGACAO
+========================================= */
 
-
-
-/* MENU */
-.header nav {
+.pagina-login-funcionario .header nav {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
     gap: 25px;
 }
 
-
-
-
 .header nav a {
-    text-decoration: none;
-    color: #333333;
-
-
-
-
-    font-size: 14px;
-    font-weight: 500;
-
-
-
-
     display: flex;
     align-items: center;
     gap: 6px;
+
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    white-space: nowrap;
 }
-
-
-
 
 .header nav a i {
     font-size: 15px;
 }
-
-
-
 
 .header nav a:hover,
 .header nav a.ativo {
@@ -138,51 +134,47 @@ header {
 }
 
 
+/* =========================================
+   BOTAO VOLTAR
+========================================= */
 
-
-/* BOTÃO ENTRAR */
 .entrar {
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-
-
-
-    background-color: #d4680f;
-    color: white;
-
-
-
+    gap: 7px;
+    flex-shrink: 0;
 
     padding: 10px 18px;
     border-radius: 20px;
 
-
-
+    background-color: #d4680f;
+    color: #ffffff;
 
     font-size: 14px;
-
-
-
-
-    display: flex;
-    align-items: center;
-    gap: 7px;
+    text-decoration: none;
 }
-
-
-
 
 .entrar:hover {
-    background-color: #d4680f;
+    background-color: #b95608;
 }
 
-/* AREA PRINCIPAL */
 
-.funcionario-principal {
-    box-sizing: border-box;
+/* =========================================
+   AREA PRINCIPAL
+========================================= */
+
+.pagina-login-funcionario .funcionario-principal {
     width: 100%;
-    min-height: 70vh;
-    padding: 48px 20px;
+
+    /* Ocupa todo o espaco disponivel */
+    flex: 1 0 auto;
+
+    min-height: 0;
+    height: auto;
+
+    padding: clamp(30px, 5vw, 65px) 20px;
 
     display: flex;
     align-items: center;
@@ -190,7 +182,6 @@ header {
 
     background-color: #e9f3f5;
 
-    
     background-image:
         linear-gradient(
             rgba(0, 35, 55, 0.12),
@@ -205,17 +196,15 @@ header {
     font-family: "Montserrat", sans-serif;
 }
 
-.funcionario-principal *,
-.funcionario-principal *::before,
-.funcionario-principal *::after {
-    box-sizing: border-box;
-}
 
-/* CARTAO DE LOGIN */
+/* =========================================
+   CARTAO DE LOGIN
+========================================= */
 
 .funcionario-cartao {
     width: 100%;
     max-width: 390px;
+
     margin: 0;
     padding: 30px 28px 34px;
 
@@ -232,14 +221,17 @@ header {
 
 .funcionario-logo {
     display: block;
+
     width: 88px;
     height: 88px;
+
     margin: 0 0 18px;
     object-fit: contain;
 }
 
 .funcionario-cartao h2 {
     margin: 0 0 12px;
+
     color: #48291f;
     font-size: 23px;
     font-weight: 700;
@@ -250,6 +242,7 @@ header {
 .funcionario-descricao,
 .funcionario-instrucao {
     margin: 0;
+
     color: #555;
     font-size: 12px;
     line-height: 1.6;
@@ -260,7 +253,10 @@ header {
     margin-top: 3px;
 }
 
-/* FORMULARIO */
+
+/* =========================================
+   FORMULARIO
+========================================= */
 
 .funcionario-formulario {
     width: 100%;
@@ -274,20 +270,23 @@ header {
 .funcionario-campo label {
     display: block;
     margin-bottom: 8px;
+
     color: #352b27;
     font-size: 13px;
     font-weight: 600;
 }
 
 .funcionario-entrada {
+    width: 100%;
     min-height: 48px;
+
     padding: 0 14px;
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    background-color: #fff;
+    background-color: #ffffff;
     border: 1px solid #d8d5d2;
     border-radius: 7px;
 
@@ -306,6 +305,7 @@ header {
     width: 100%;
     min-width: 0;
     height: 46px;
+
     margin: 0;
     padding: 0;
 
@@ -327,15 +327,49 @@ header {
 
 .funcionario-entrada:focus-within {
     border-color: #e65300;
-    box-shadow: 0 0 0 3px rgba(230, 83, 0, 0.15);
+
+    box-shadow:
+        0 0 0 3px rgba(230, 83, 0, 0.15);
 }
 
-/* BOTAO */
+
+/* =========================================
+   ESQUECI MINHA SENHA
+========================================= */
+
+.esqueci-minha-senha {
+    width: 100%;
+
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 18px;
+}
+
+.esqueci-minha-senha a {
+    color: #d4680f;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.esqueci-minha-senha a:hover {
+    color: #b95608;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   BOTAO ENTRAR
+========================================= */
 
 .funcionario-botao {
     display: block;
+
     width: 100%;
     min-height: 46px;
+
     margin-top: 8px;
     padding: 12px 18px;
 
@@ -343,7 +377,7 @@ header {
     border: 0;
     border-radius: 7px;
 
-    color: #fff;
+    color: #ffffff;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -363,11 +397,20 @@ header {
     outline-offset: 4px;
 }
 
-/* RODAPE */
 
-.rodape-localizacao {
+/* =========================================
+   RODAPE
+========================================= */
+
+.pagina-login-funcionario .rodape-localizacao {
     width: 100%;
     min-height: 92px;
+    height: auto;
+
+    flex-shrink: 0;
+    margin-top: auto;
+
+    position: relative;
 
     background-color: #351d0d;
     color: #ffffff;
@@ -377,23 +420,21 @@ header {
     align-items: center;
 
     gap: 28px;
-    padding: 10px 30px;
+    padding: 15px 30px;
 }
-
-/* INFORMACOES DO RODAPE */
 
 .rodape-localizacao .informacao {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 220px;
-}
 
-/* ICONES DO RODAPE */
+    gap: 10px;
+    min-width: 0;
+}
 
 .rodape-localizacao .icone-footer {
     width: 37px;
     height: 37px;
+
     border-radius: 50%;
 
     display: flex;
@@ -402,6 +443,7 @@ header {
 
     color: #ffffff;
     font-size: 18px;
+
     flex-shrink: 0;
 }
 
@@ -417,8 +459,6 @@ header {
     background-color: #20b957;
 }
 
-/* TEXTOS DO RODAPE */
-
 .rodape-localizacao .informacao h4 {
     font-family: "Pacifico", cursive;
     font-size: 12px;
@@ -429,124 +469,239 @@ header {
 .rodape-localizacao .informacao p {
     font-family: "Montserrat", sans-serif;
     color: #dddddd;
-    font-size: 8px;
+
+    font-size: 10px;
     line-height: 1.5;
+
     margin-top: 3px;
     overflow-wrap: anywhere;
 }
 
-/* SEPARADORES DO RODAPE */
-
 .rodape-localizacao .separador {
     width: 1px;
     height: 45px;
+
     background-color: rgba(255, 255, 255, 0.4);
+
     flex-shrink: 0;
 }
 
-/* TELAS MEDIAS */
 
-@media (max-width: 1100px) {
-    .area-localizacao {
-        gap: 25px;
-        padding: 40px 20px;
+/* =========================================
+   NOTEBOOKS E TELAS MEDIAS
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .pagina-login-funcionario .header {
+        padding: 12px 18px;
+        gap: 15px;
     }
 
-    .texto-boas-vindas {
-        width: 290px;
+    .pagina-login-funcionario .header nav {
+        gap: 15px;
     }
 
-    .cartao-localizacao {
-        width: 390px;
+    .header nav a {
+        font-size: 12px;
     }
 
-    .rodape-localizacao {
-        gap: 18px;
-        padding: 10px 15px;
+    .header .logo h1 {
+        font-size: 22px;
     }
 
-    .rodape-localizacao .informacao {
-        min-width: 0;
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .pagina-login-funcionario .rodape-localizacao {
+        gap: 20px;
+        padding: 15px 20px;
     }
 }
 
-/* CELULARES */
 
-@media (max-width: 700px) {
-    .area-localizacao {
-        min-height: 0;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 30px;
-        padding: 35px 18px;
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .pagina-login-funcionario .header {
+        flex-wrap: wrap;
+        justify-content: space-between;
     }
 
-    .texto-boas-vindas {
-        position: relative;
-        top: -5px;
-        left: auto;
-        transform: none;
+    .pagina-login-funcionario .header nav {
+        order: 3;
+
         width: 100%;
-        max-width: 340px;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 12px 20px;
+        padding: 10px 0 5px;
     }
 
-    .texto-boas-vindas h2 {
-        font-size: 32px;
-        white-space: normal;
-    }
-
-    .texto-boas-vindas .bem-vindo {
-        font-size: 25px;
-    }
-
-    .texto-boas-vindas .descricao {
+    .header nav a {
         font-size: 13px;
     }
 
-    .cartao-localizacao {
-        width: 390px;
-        max-width: 100%;
-        flex-shrink: 1;
-        margin: 0 auto;
+    .funcionario-cartao {
+        max-width: 390px;
+    }
+}
+
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .pagina-login-funcionario .header {
+        min-height: auto;
+
+        padding: 12px;
+        gap: 10px;
     }
 
-    .rodape-localizacao {
+    .logo {
+        gap: 6px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .header .logo h1 {
+        font-size: 18px;
+    }
+
+    .header .logo p {
+        font-size: 8px;
+    }
+
+    .entrar {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .pagina-login-funcionario .header nav {
+        gap: 12px 15px;
+        padding-top: 12px;
+    }
+
+    .header nav a {
+        font-size: 11px;
+    }
+
+    .header nav a i {
+        font-size: 12px;
+    }
+
+    .pagina-login-funcionario .funcionario-principal {
+        padding: 35px 16px;
+
+        background-position: center;
+    }
+
+    .funcionario-cartao {
+        width: 100%;
+        max-width: 360px;
+
+        padding: 25px 22px;
+        border-radius: 15px;
+    }
+
+    .funcionario-logo {
+        width: 75px;
+        height: 75px;
+
+        margin-bottom: 15px;
+    }
+
+    .funcionario-cartao h2 {
+        font-size: 21px;
+    }
+
+    .funcionario-formulario {
+        margin-top: 22px;
+    }
+
+    .funcionario-entrada input {
+        font-size: 16px;
+    }
+
+    .funcionario-botao {
+        min-height: 48px;
+    }
+
+    .pagina-login-funcionario .rodape-localizacao {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+
         gap: 20px;
-        padding: 20px;
+        padding: 22px 18px;
     }
 
     .rodape-localizacao .informacao {
         width: 100%;
-        min-width: 0;
+        max-width: 270px;
     }
 
     .rodape-localizacao .separador {
         display: none;
     }
+
+    .rodape-localizacao .informacao p {
+        font-size: 11px;
+    }
 }
 
-/* LINK ESQUECI MINHA SENHA */
 
-.esqueci-minha-senha {
-    width: 100%;
-    text-align: right;
-    margin-top: -8px;
-    margin-bottom: 18px;
-}
+/* =========================================
+   CELULARES MENORES
+========================================= */
 
-.esqueci-minha-senha a {
-    color: #d4680f;
-    font-size: 12px;
-    font-weight: 600;
+@media (max-width: 360px) {
 
-    text-decoration: none;
-    transition: 0.2s;
-}
+    .header .logo h1 {
+        font-size: 16px;
+    }
 
-.esqueci-minha-senha a:hover {
-    color: #b95608;
-    text-decoration: underline;
+    .header .logo p {
+        font-size: 7px;
+    }
+
+    .logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .entrar {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .pagina-login-funcionario .header nav {
+        gap: 10px 12px;
+    }
+
+    .pagina-login-funcionario .funcionario-principal {
+        padding: 25px 12px;
+    }
+
+    .funcionario-cartao {
+        padding: 22px 16px;
+    }
+
+    .funcionario-cartao h2 {
+        font-size: 19px;
+    }
 }

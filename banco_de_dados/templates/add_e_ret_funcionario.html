@@ -57,7 +57,7 @@
                     <span>Reservas</span>
                 </a>
 
-                <a href="#cardapio" class="item-menu">
+                <a href="{% url 'fcr_cardapio' %}" class="item-menu">
                     <i class="fa-solid fa-utensils"></i>
                     <span>Cardápio</span>
                 </a>
@@ -85,7 +85,6 @@
 
         </aside>
 
-
         <!-- ÁREA PRINCIPAL -->
         <main class="conteudo-principal">
 
@@ -112,7 +111,6 @@
 
             </header>
 
-
             <!-- CONTEÚDO -->
             <section class="area-painel" id="funcionarios">
 
@@ -126,24 +124,36 @@
                         </div>
 
                         <div>
+
                             <h2>Gerenciar Funcionários</h2>
 
                             <p>
                                 Adicione novos funcionários, remova ou altere
                                 a senha dos existentes.
                             </p>
+
                         </div>
 
                     </div>
 
-                    <a href="#formulario-funcionario" class="botao-adicionar">
+                    <a href="#modal-cadastro" class="botao-adicionar">
                         <i class="fa-solid fa-circle-plus"></i>
                         Adicionar Funcionário
                     </a>
 
                 </div>
 
-
+                <!-- MENSAGENS DE SUCESSO -->
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                            <div class="mensagem-sistema mensagem-sucesso" role="status">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
                 <!-- ÁREA DA TABELA E DO FORMULÁRIO -->
                 <div class="conteudo-funcionarios">
 
@@ -166,284 +176,94 @@
 
                                 <tbody>
 
+                                    {% for funcionario in funcionarios %}
+
                                     <tr>
+
+                                        <!-- NOME -->
                                         <td>
                                             <div class="usuario-tabela">
+
                                                 <div class="avatar">
                                                     <i class="fa-solid fa-user"></i>
                                                 </div>
-                                                Ana Souza
+
+                                                {{ funcionario.usuario.get_full_name|default:funcionario.usuario.username }}
+
                                             </div>
                                         </td>
 
-                                        <td>ana.souza</td>
-                                        <td>Atendente</td>
-
+                                        <!-- USUÁRIO -->
                                         <td>
-                                            <span class="status ativo-status">Ativo</span>
+                                            {{ funcionario.usuario.username }}
                                         </td>
 
+                                        <!-- CARGO -->
                                         <td>
+                                            {{ funcionario.get_cargo_display }}
+                                        </td>
+
+                                        <!-- STATUS -->
+                                        <td>
+
+                                            {% if funcionario.usuario.is_active %}
+
+                                                <span class="status ativo-status">
+                                                    Ativo
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="status inativo-status">
+                                                    Inativo
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <!-- AÇÕES -->
+                                        <td>
+
                                             <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
+
+                                                <button type="button"
+                                                        class="acao-editar"
+                                                        title="Editar">
                                                     <i class="fa-solid fa-pen"></i>
                                                 </button>
 
-                                                <button type="button" class="acao-senha" title="Alterar senha">
+                                                <button type="button"
+                                                        class="acao-senha"
+                                                        title="Alterar senha">
                                                     <i class="fa-solid fa-key"></i>
                                                 </button>
 
-                                                <button type="button" class="acao-excluir" title="Remover">
+                                                <button type="button"
+                                                        class="acao-excluir"
+                                                        title="Remover">
                                                     <i class="fa-solid fa-trash"></i>
                                                 </button>
+
                                             </div>
+
                                         </td>
+
                                     </tr>
 
+                                    {% empty %}
 
                                     <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Bruno Lima
-                                            </div>
-                                        </td>
+                                        <td colspan="5" style="text-align: center; padding: 30px;">
 
-                                        <td>bruno.lima</td>
-                                        <td>Cozinheiro</td>
+                                            <i class="fa-solid fa-users"></i>
 
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
+                                            <p>Nenhum funcionário cadastrado.</p>
 
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
                                         </td>
                                     </tr>
 
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Carla Mendes
-                                            </div>
-                                        </td>
-
-                                        <td>carla.mendes</td>
-                                        <td>Atendente</td>
-
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Diego Ramos
-                                            </div>
-                                        </td>
-
-                                        <td>diego.ramos</td>
-                                        <td>Gerente</td>
-
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Fernanda Costa
-                                            </div>
-                                        </td>
-
-                                        <td>fernanda.costa</td>
-                                        <td>Cozinheiro</td>
-
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Gabriel Alves
-                                            </div>
-                                        </td>
-
-                                        <td>gabriel.alves</td>
-                                        <td>Atendente</td>
-
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Larissa Martins
-                                            </div>
-                                        </td>
-
-                                        <td>larissa.martins</td>
-                                        <td>Atendente</td>
-
-                                        <td>
-                                            <span class="status ativo-status">Ativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-
-                                    <tr>
-                                        <td>
-                                            <div class="usuario-tabela">
-                                                <div class="avatar">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                Rafael Oliveira
-                                            </div>
-                                        </td>
-
-                                        <td>rafael.oliveira</td>
-                                        <td>Cozinheiro</td>
-
-                                        <td>
-                                            <span class="status inativo-status">Inativo</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="acoes-tabela">
-                                                <button type="button" class="acao-editar" title="Editar">
-                                                    <i class="fa-solid fa-pen"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-senha" title="Alterar senha">
-                                                    <i class="fa-solid fa-key"></i>
-                                                </button>
-
-                                                <button type="button" class="acao-excluir" title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                    {% endfor %}
 
                                 </tbody>
 
@@ -452,7 +272,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- FORMULÁRIO LATERAL -->
                     <aside class="painel-edicao" id="formulario-funcionario">
@@ -463,54 +282,79 @@
                         </div>
 
                         <form method="POST">
+
                             {% csrf_token %}
 
                             <div class="campo-formulario">
+
                                 <label for="nome">Nome</label>
-                                <input type="text" id="nome" name="nome"
-                                       value="Ana Souza">
+
+                                <input type="text"
+                                       id="nome"
+                                       name="nome"
+                                       placeholder="Nome do funcionário">
+
                             </div>
 
                             <div class="campo-formulario">
+
                                 <label for="usuario">Usuário</label>
-                                <input type="text" id="usuario" name="usuario"
-                                       value="ana.souza">
+
+                                <input type="text"
+                                       id="usuario"
+                                       name="usuario"
+                                       placeholder="Nome de usuário">
+
                             </div>
 
                             <div class="campo-formulario">
+
                                 <label for="senha">Nova senha</label>
 
                                 <div class="campo-senha">
-                                    <input type="password" id="senha" name="senha"
+
+                                    <input type="password"
+                                           id="senha"
+                                           name="senha"
                                            placeholder="Deixe em branco para manter">
 
                                     <i class="fa-solid fa-eye"></i>
+
                                 </div>
+
                             </div>
 
-                            <button type="submit" class="botao-alterar">
+                            <button type="submit"
+                                    class="botao-alterar"
+                                    disabled>
+
                                 <i class="fa-solid fa-lock"></i>
                                 Alterar Senha
+
                             </button>
 
                         </form>
 
-
                         <div class="separador-formulario"></div>
-
 
                         <div class="area-remover">
 
                             <div class="titulo-remover">
+
                                 <i class="fa-solid fa-trash-can"></i>
                                 <h3>Remover Funcionário</h3>
+
                             </div>
 
                             <p>Esta ação não pode ser desfeita.</p>
 
-                            <button type="button" class="botao-remover">
+                            <button type="button"
+                                    class="botao-remover"
+                                    disabled>
+
                                 <i class="fa-solid fa-trash"></i>
                                 Remover Funcionário
+
                             </button>
 
                         </div>
@@ -518,7 +362,6 @@
                     </aside>
 
                 </div>
-
 
                 <!-- AVISO -->
                 <div class="aviso-funcionarios">
@@ -536,6 +379,158 @@
         </main>
 
     </div>
+
+
+<!-- MODAL DE CADASTRO DE FUNCIONÁRIOS -->
+
+<div class="modal-cadastro" id="modal-cadastro">
+
+    <div class="modal-conteudo">
+
+        <div class="modal-cabecalho">
+
+            <div class="modal-titulo">
+                <i class="fa-solid fa-user-plus"></i>
+                <h2>Adicionar Funcionário</h2>
+            </div>
+
+            <a href="#" class="modal-fechar"
+               aria-label="Fechar janela">
+                <i class="fa-solid fa-xmark"></i>
+            </a>
+
+        </div>
+
+        <p class="modal-descricao">
+            Preencha os dados abaixo para cadastrar um novo funcionário.
+        </p>
+
+        <form method="POST"
+              action="{% url 'add_e_ret_funcionario' %}">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="acao" value="adicionar">
+
+            <!-- NOME COMPLETO -->
+
+            <div class="campo-formulario">
+                <label for="cadastro-nome">Nome completo</label>
+
+                <input type="text"
+                       id="cadastro-nome"
+                       name="nome"
+                       placeholder="Digite o nome completo"
+                       required>
+            </div>
+
+            <!-- USUÁRIO -->
+
+            <div class="campo-formulario">
+                <label for="cadastro-usuario">Usuário</label>
+
+                <input type="text"
+                       id="cadastro-usuario"
+                       name="usuario"
+                       placeholder="Digite o nome de usuário"
+                       autocomplete="off"
+                       required>
+            </div>
+
+            <!-- CARGO -->
+
+            <div class="campo-formulario">
+                <label for="cadastro-cargo">Cargo</label>
+
+                <select id="cadastro-cargo"
+                        name="cargo"
+                        required>
+
+                    <option value="" disabled selected>
+                        Selecione o cargo
+                    </option>
+
+                    <option value="atendente">Atendente</option>
+
+                    <option value="cozinheiro">Cozinheiro</option>
+
+                    {% if request.user.is_superuser %}
+                        <option value="gerente">Gerente</option>
+                    {% endif %}
+
+                    <option value="outro">Outro</option>
+
+                </select>
+            </div>
+
+            <!-- SENHA -->
+
+            <div class="campo-formulario">
+                <label for="cadastro-senha">Senha</label>
+
+                <input type="password"
+                       id="cadastro-senha"
+                       name="senha"
+                       placeholder="Digite a senha"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <!-- CONFIRMAR SENHA -->
+
+            <div class="campo-formulario">
+                <label for="cadastro-confirmar-senha">
+                    Confirmar senha
+                </label>
+
+                <input type="password"
+                       id="cadastro-confirmar-senha"
+                       name="confirmar_senha"
+                       placeholder="Confirme a senha"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <!-- STATUS -->
+
+            <div class="campo-status">
+
+                <input type="checkbox"
+                       id="cadastro-ativo"
+                       name="ativo"
+                       checked>
+
+                <label for="cadastro-ativo">
+                    Funcionário ativo
+                </label>
+
+            </div>
+
+            <!-- BOTÕES -->
+
+            <div class="modal-acoes">
+
+                <a href="#" class="modal-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="modal-confirmar"
+                        disabled>
+
+                    <i class="fa-solid fa-user-plus"></i>
+                    Cadastrar Funcionário
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 
 </body>
 </html>

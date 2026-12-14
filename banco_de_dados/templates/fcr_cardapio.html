@@ -1,0 +1,653 @@
+
+
+{% load static %}
+{% load l10n %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciamento do Cardápio - Cabana da Carol</title>
+
+    <link rel="stylesheet" href="{% static 'css/inicio_funcionario.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fcr_cardapio.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="estrutura-painel">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <div class="identidade-marca">
+
+                <img src="{% static 'img/logo.png' %}"
+                     alt="Logo da Cabana da Carol">
+
+                <h2>Cabana da Carol</h2>
+                <p>Praia do Amor</p>
+
+            </div>
+
+            <nav class="navegacao">
+
+                <a href="{% url 'inicio_funcionario' %}" class="item-menu">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Painel</span>
+                </a>
+
+                <a href="#funcionarios" class="item-menu">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Funcionários</span>
+                </a>
+
+                <a href="{% url 'reserva_funcionario' %}" class="item-menu">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Reservas</span>
+                </a>
+
+                <a href="{% url 'fcr_cardapio' %}" class="item-menu ativo">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Cardápio</span>
+                </a>
+
+                <a href="{% url 'fotos_pratos' %}" class="item-menu">
+                    <i class="fa-solid fa-images"></i>
+                    <span>Fotos dos Pratos</span>
+                </a>
+
+                <a href="{% url 'fcr_promocao' %}" class="item-menu">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Promoções</span>
+                </a>
+
+            </nav>
+
+            <div class="rodape-menu">
+
+                <i class="fa-solid fa-umbrella-beach"></i>
+                <p>Sistema CDC</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo-principal">
+
+            <header class="cabecalho">
+
+                <div class="titulo-cabecalho">
+                    <h1>Painel do Funcionário</h1>
+                </div>
+
+                <div class="acoes-cabecalho">
+
+                    <a href="#funcionarios" class="botao-funcionarios">
+
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Funcionários</span>
+
+                    </a>
+
+                    <a href="{% url 'pagina_inicial' %}" class="botao-sair">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Sair</span>
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <section class="area-painel">
+
+                <!-- TÍTULO DA PÁGINA -->
+
+                <div class="topo-cardapio">
+
+                    <div class="boas-vindas">
+
+                        <h2>Cardápio</h2>
+
+                        <p>
+                            Edite, adicione ou remova itens do cardápio.
+                            Mantenha os preços e informações sempre atualizados.
+                        </p>
+
+                    </div>
+
+                    <a href="{% url 'fcr_cardapio' %}?novo=1"
+                       class="botao-adicionar">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar Item
+
+                    </a>
+
+                </div>
+
+
+                <!-- MENSAGENS DO SISTEMA -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="mensagem {{ message.tags }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- DIVISÃO DO CONTEÚDO -->
+
+                <div class="grade-cardapio">
+
+                    <!-- LISTAGEM DE PRODUTOS -->
+
+                    <section class="painel-listagem">
+
+                        <h3 class="titulo-secao">Categorias</h3>
+
+
+                        <!-- FILTROS DAS CATEGORIAS -->
+
+                        <div class="filtros-categorias">
+
+                            <a href="{% url 'fcr_cardapio' %}?busca={{ busca|urlencode }}"
+                               class="filtro {% if not categoria_filtro %}ativo{% endif %}">
+
+                                Todas ({{ total_produtos }})
+
+                            </a>
+
+                            {% for categoria in categorias %}
+
+                                <a href="{% url 'fcr_cardapio' %}?categoria={{ categoria.id }}&amp;busca={{ busca|urlencode }}"
+                                   class="filtro {% if categoria_filtro == categoria.id %}ativo{% endif %}">
+
+                                    {{ categoria.nome_categoria }}
+                                    ({{ categoria.produtos.all|length }})
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- CATEGORIAS EXPANSÍVEIS -->
+
+                        <div class="lista-categorias">
+
+                            {% for categoria in categorias_listagem %}
+
+                                <details class="grupo-categoria"
+                                    {% if busca or categoria_filtro or produto_selecionado.categoria_id == categoria.id %}
+                                        open
+                                    {% endif %}>
+
+                                    <summary class="cabecalho-categoria">
+
+                                        <div class="icone-categoria">
+
+                                            <i class="fa-solid fa-utensils"></i>
+
+                                        </div>
+
+                                        <div class="nome-categoria">
+
+                                            <h4>
+                                                {{ categoria.nome_categoria }}
+                                            </h4>
+
+                                            <span>
+                                                {{ categoria.produtos.all|length }} itens
+                                            </span>
+
+                                        </div>
+
+                                        <i class="fa-solid fa-chevron-down seta-categoria"></i>
+
+                                    </summary>
+
+
+                                    <!-- PRODUTOS DA CATEGORIA -->
+
+                                    <div class="lista-produtos">
+
+                                        {% for produto in categoria.produtos.all %}
+
+                                            <a href="{% url 'fcr_cardapio' %}?produto={{ produto.id }}&amp;busca={{ busca|urlencode }}{% if categoria_filtro %}&amp;categoria={{ categoria_filtro }}{% endif %}"
+                                               class="item-produto {% if produto_selecionado.id == produto.id %}selecionado{% endif %}">
+
+                                                <div class="dados-produto">
+
+                                                    <h4>
+                                                        {{ produto.descricao }}
+                                                    </h4>
+
+                                                    <span class="preco-produto">
+
+                                                        {% if produto.preco_sob_consulta %}
+
+                                                            Consultar
+
+                                                        {% elif produto.valor_produto != None %}
+
+                                                            R$ {{ produto.valor_produto|floatformat:2 }}
+
+                                                        {% else %}
+
+                                                            Sem preço
+
+                                                        {% endif %}
+
+                                                    </span>
+
+                                                </div>
+
+
+                                                {% if produto.disponivel %}
+
+                                                    <span class="status-produto disponivel">
+                                                        Ativo
+                                                    </span>
+
+                                                {% else %}
+
+                                                    <span class="status-produto indisponivel">
+                                                        Inativo
+                                                    </span>
+
+                                                {% endif %}
+
+                                                <i class="fa-solid fa-pen"></i>
+
+                                            </a>
+
+                                        {% empty %}
+
+                                            <p class="lista-vazia">
+                                                Nenhum produto encontrado.
+                                            </p>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                </details>
+
+                            {% empty %}
+
+                                <p class="lista-vazia">
+                                    Nenhuma categoria encontrada.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COLUNA DE PESQUISA E EDIÇÃO -->
+
+                    <section class="coluna-edicao">
+
+                        <!-- CAMPO DE PESQUISA -->
+
+                        <form method="GET"
+                              action="{% url 'fcr_cardapio' %}"
+                              class="campo-pesquisa">
+
+                            {% if categoria_filtro %}
+
+                                <input type="hidden"
+                                       name="categoria"
+                                       value="{{ categoria_filtro }}">
+
+                            {% endif %}
+
+                            <input type="search"
+                                   name="busca"
+                                   id="pesquisa-produtos"
+                                   value="{{ busca }}"
+                                   placeholder="Buscar item no cardápio..."
+                                   aria-label="Buscar produtos">
+
+                            <button type="submit"
+                                    class="botao-pesquisar"
+                                    aria-label="Pesquisar">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- PAINEL DE EDIÇÃO -->
+
+                        <div class="painel-edicao">
+
+                            {% if confirmar_exclusao %}
+
+                                <h3 class="titulo-secao">
+                                    Remover Item
+                                </h3>
+
+                                <p class="descricao-edicao">
+
+                                    Deseja realmente remover o produto
+                                    <strong>{{ produto_selecionado.descricao }}</strong>?
+
+                                    As imagens associadas ao produto também
+                                    serão removidas do banco de dados.
+                                    Essa ação não poderá ser desfeita.
+
+                                </p>
+
+                                <form method="POST"
+                                      action="{% url 'excluir_produto' produto_selecionado.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="botao-remover">
+
+                                        <i class="fa-solid fa-trash"></i>
+                                        Confirmar Exclusão
+
+                                    </button>
+
+                                </form>
+
+                                <div class="formulario-exclusao">
+
+                                    <a href="{% url 'fcr_cardapio' %}?produto={{ produto_selecionado.id }}"
+                                       class="botao-salvar">
+
+                                        Cancelar
+
+                                    </a>
+
+                                </div>
+
+
+                            {% elif produto_selecionado or novo_produto %}
+
+                                <h3 class="titulo-secao">
+
+                                    {% if produto_selecionado %}
+
+                                        Editar Item
+
+                                    {% else %}
+
+                                        Adicionar Item
+
+                                    {% endif %}
+
+                                </h3>
+
+                                <p class="descricao-edicao">
+
+                                    Preencha as informações do produto abaixo.
+
+                                </p>
+
+
+                                <!-- FORMULÁRIO DO PRODUTO -->
+
+                                <form method="POST"
+                                      class="formulario-produto"
+                                      action="{% if produto_selecionado %}{% url 'editar_produto' produto_selecionado.id %}{% else %}{% url 'adicionar_produto' %}{% endif %}">
+
+                                    {% csrf_token %}
+
+
+                                    <!-- CATEGORIA -->
+
+                                    <div class="campo-formulario">
+
+                                        <label for="categoria">
+                                            Categoria
+                                        </label>
+
+                                        <select name="categoria"
+                                                id="categoria"
+                                                required>
+
+                                            <option value="">
+                                                Selecione uma categoria
+                                            </option>
+
+                                            {% for categoria in categorias %}
+
+                                                <option value="{{ categoria.id }}"
+                                                    {% if produto_selecionado.categoria_id == categoria.id %}
+                                                        selected
+                                                    {% endif %}>
+
+                                                    {{ categoria.nome_categoria }}
+
+                                                </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <!-- NOME DO ITEM -->
+
+                                    <div class="campo-formulario">
+
+                                        <label for="descricao">
+                                            Nome do item
+                                        </label>
+
+                                        <input type="text"
+                                               name="descricao"
+                                               id="descricao"
+                                               maxlength="200"
+                                               value="{{ produto_selecionado.descricao|default:'' }}"
+                                               placeholder="Nome do produto"
+                                               required>
+
+                                    </div>
+
+
+                                    <!-- PREÇO -->
+
+                                    <div class="campo-formulario">
+
+                                        <label for="valor_produto">
+                                            Preço (R$)
+                                        </label>
+
+                                        <input type="number"
+                                               name="valor_produto"
+                                               id="valor_produto"
+                                               min="0"
+                                               max="999999.99"
+                                               step="0.01"
+                                               value="{{ produto_selecionado.valor_produto|default_if_none:''|unlocalize }}"
+                                               placeholder="0,00">
+
+                                        <label class="opcao-checkbox">
+
+                                            <input type="checkbox"
+                                                   name="preco_sob_consulta"
+                                                   id="preco_sob_consulta"
+                                                   {% if produto_selecionado.preco_sob_consulta %}
+                                                       checked
+                                                   {% endif %}>
+
+                                            Preço sob consulta
+
+                                        </label>
+
+                                    </div>
+
+
+                                    <!-- DESCRIÇÃO E OBSERVAÇÕES -->
+
+                                    <div class="campo-formulario">
+
+                                        <label for="detalhes">
+
+                                            Descrição e observações
+
+                                        </label>
+
+                                        <textarea name="detalhes"
+                                                  id="detalhes"
+                                                  rows="5"
+                                                  placeholder="Descrição, ingredientes e acompanhamentos...">{{ produto_selecionado.detalhes|default:'' }}</textarea>
+
+                                    </div>
+
+
+                                    <!-- STATUS DO PRODUTO -->
+
+                                    <div class="campo-status">
+
+                                        <div>
+
+                                            <h4>Status do item</h4>
+
+                                            <p>
+                                                Exibir produto no cardápio dos clientes.
+                                            </p>
+
+                                        </div>
+
+                                        <label class="interruptor">
+
+                                            <input type="checkbox"
+                                                   name="disponivel"
+                                                   aria-label="Produto disponível"
+                                                   {% if novo_produto or produto_selecionado.disponivel %}
+                                                       checked
+                                                   {% endif %}>
+
+                                            <span class="controle-interruptor"></span>
+
+                                        </label>
+
+                                    </div>
+
+
+                                    <!-- BOTÃO SALVAR -->
+
+                                    <button type="submit" class="botao-salvar">
+
+                                        <i class="fa-solid fa-floppy-disk"></i>
+
+                                        {% if produto_selecionado %}
+
+                                            Salvar Alterações
+
+                                        {% else %}
+
+                                            Adicionar Produto
+
+                                        {% endif %}
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- BOTÃO REMOVER -->
+
+                                {% if produto_selecionado %}
+
+                                    <form method="GET"
+                                          action="{% url 'excluir_produto' produto_selecionado.id %}"
+                                          class="formulario-exclusao">
+
+                                        <button type="submit" class="botao-remover">
+
+                                            <i class="fa-solid fa-trash"></i>
+                                            Remover Item
+
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+
+                            {% else %}
+
+                                <!-- NENHUM PRODUTO SELECIONADO -->
+
+                                <div class="edicao-vazia">
+
+                                    <div class="icone-edicao-vazia">
+
+                                        <i class="fa-solid fa-utensils"></i>
+
+                                    </div>
+
+                                    <h3>Gerencie seu cardápio</h3>
+
+                                    <p>
+
+                                        Selecione um produto na lista para editar
+                                        suas informações ou adicione um novo item.
+
+                                    </p>
+
+                                    <a href="{% url 'fcr_cardapio' %}?novo=1"
+                                       class="botao-adicionar">
+
+                                        <i class="fa-solid fa-plus"></i>
+                                        Adicionar Item
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
