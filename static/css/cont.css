@@ -124,6 +124,11 @@ a {
     color: #ef8b28;
     font-size: 38px;
     line-height: 1;
+
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 6px #ffffff,
+        0 0 9px rgba(255, 255, 255, 0.95);
 }
 
 /* CARTAO DE CONTATOS */
