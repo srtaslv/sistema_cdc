@@ -175,18 +175,22 @@ nav .ativo::after {
     padding: 35px 20px 45px;
 }
 
-.texto-boas-vindas {
+/* TEXTO DE BOAS-VINDAS */
+
+.banner .texto {
     width: 300px;
     max-width: 30%;
     text-align: center;
 
     position: absolute;
     left: 4%;
-    top: 23%;
+    top: 30%;
     transform: translateY(-50%);
 }
 
-.texto-boas-vindas .bem-vindo {
+/* BEM-VINDO À */
+
+.banner .texto .bem-vindo {
     font-family: "Pacifico", cursive;
     font-size: 27px;
     font-weight: 400;
@@ -198,7 +202,9 @@ nav .ativo::after {
         0 0 10px rgba(255, 255, 255, 0.95);
 }
 
-.texto-boas-vindas h2 {
+/* CABANA DA CAROL */
+
+.banner .texto h2 {
     font-family: "Pacifico", cursive;
     font-size: clamp(24px, 3vw, 40px);
     font-weight: 400;
@@ -215,19 +221,18 @@ nav .ativo::after {
         0 0 10px rgba(255, 255, 255, 0.95);
 }
 
-/* ICONE DE GAIVOTA */
+/* GAIVOTA */
 
-.icone-gaivota {
+.banner .texto .icone-gaivota {
     display: block;
     width: 185px;
     height: auto;
     margin: -5px auto 5px;
-    transform: translateX(0);
 }
 
-/* DESCRICAO DE BOAS-VINDAS */
+/* DESCRIÇÃO */
 
-.texto-boas-vindas .descricao {
+.banner .texto .descricao {
     font-family: "Montserrat", sans-serif;
     font-size: 12px;
     font-weight: 800;
@@ -241,15 +246,21 @@ nav .ativo::after {
         0 0 9px rgba(255, 255, 255, 0.95);
 }
 
-/* SOL DECORATIVO */
+/* SOL */
 
-.texto-boas-vindas .sol {
+.banner .texto .sol {
     text-align: center;
     margin-top: 18px;
     color: #ef8b28;
     font-size: 38px;
     line-height: 1;
+
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 6px #ffffff,
+        0 0 9px rgba(255, 255, 255, 0.95);
 }
+
 
 .cards {
     display: flex;

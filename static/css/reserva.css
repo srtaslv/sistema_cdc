@@ -276,6 +276,8 @@
     .texto-boas-vindas {
         position: absolute;
         left: 4%;
+        top: 25%;
+        transform: translateY(-50%);
         width: 300px;
     }
 
