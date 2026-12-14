@@ -143,17 +143,44 @@
 
                 </div>
 
-                <!-- MENSAGENS DE SUCESSO -->
+                <!-- MENSAGENS DO SISTEMA -->
+
                 {% if messages %}
+
                     {% for message in messages %}
+
                         {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
-                            <div class="mensagem-sistema mensagem-sucesso" role="status">
+
+                            <div class="mensagem-sistema mensagem-sucesso"
+                                 role="status">
+
                                 <i class="fa-solid fa-circle-check"></i>
+
                                 <span>{{ message }}</span>
+
                             </div>
+
+                        {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+
+                            {% if 'gerenciamento' in message.tags %}
+
+                                <div class="mensagem-sistema mensagem-erro"
+                                     role="alert">
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                    <span>{{ message }}</span>
+
+                                </div>
+
+                            {% endif %}
+
                         {% endif %}
+
                     {% endfor %}
+
                 {% endif %}
+
                 <!-- ÁREA DA TABELA E DO FORMULÁRIO -->
                 <div class="conteudo-funcionarios">
 
@@ -165,6 +192,7 @@
                             <table>
 
                                 <thead>
+
                                     <tr>
                                         <th>Nome</th>
                                         <th>Usuário</th>
@@ -172,6 +200,7 @@
                                         <th>Status</th>
                                         <th>Ações</th>
                                     </tr>
+
                                 </thead>
 
                                 <tbody>
@@ -182,6 +211,7 @@
 
                                         <!-- NOME -->
                                         <td>
+
                                             <div class="usuario-tabela">
 
                                                 <div class="avatar">
@@ -191,6 +221,7 @@
                                                 {{ funcionario.usuario.get_full_name|default:funcionario.usuario.username }}
 
                                             </div>
+
                                         </td>
 
                                         <!-- USUÁRIO -->
@@ -225,29 +256,82 @@
                                         <!-- AÇÕES -->
                                         <td>
 
-                                            <div class="acoes-tabela">
+                                           
+                                        <div class="acoes-tabela">
 
-                                               
+                                            {% if funcionario.pode_gerenciar %}
+
+                                                <!-- EDITAR FUNCIONÁRIO -->
+
                                                 <a href="{% url 'add_e_ret_funcionario' %}?funcionario={{ funcionario.id }}"
-                                                    class="acao-editar"
-                                                    title="Editar">
-                                                        <i class="fa-solid fa-pen"></i>
+                                                class="acao-editar"
+                                                title="Editar"
+                                                aria-label="Editar funcionário">
+
+                                                    <i class="fa-solid fa-pen"></i>
+
                                                 </a>
 
+                                                <!-- ALTERAR SENHA -->
 
-                                                <button type="button"
-                                                        class="acao-senha"
-                                                        title="Alterar senha">
+                                                <a href="{% url 'add_e_ret_funcionario' %}?funcionario={{ funcionario.id }}#formulario-senha"
+                                                class="acao-senha"
+                                                title="Alterar senha"
+                                                aria-label="Alterar senha do funcionário">
+
                                                     <i class="fa-solid fa-key"></i>
+
+                                                </a>
+
+                                                <!-- REMOVER FUNCIONÁRIO -->
+
+                                                <a href="{% url 'add_e_ret_funcionario' %}?funcionario={{ funcionario.id }}#modal-remocao"
+                                                class="acao-excluir"
+                                                title="Remover"
+                                                aria-label="Remover funcionário">
+
+                                                    <i class="fa-solid fa-trash"></i>
+
+                                                </a>
+
+                                            {% else %}
+
+                                                <!-- AÇÕES SEM PERMISSÃO -->
+
+                                                <button type="button"
+                                                        class="acao-desabilitada"
+                                                        title="Você não tem permissão para editar este funcionário"
+                                                        aria-label="Edição não permitida"
+                                                        disabled>
+
+                                                    <i class="fa-solid fa-pen"></i>
+
                                                 </button>
 
                                                 <button type="button"
-                                                        class="acao-excluir"
-                                                        title="Remover">
-                                                    <i class="fa-solid fa-trash"></i>
+                                                        class="acao-desabilitada"
+                                                        title="Você não tem permissão para alterar esta senha"
+                                                        aria-label="Alteração de senha não permitida"
+                                                        disabled>
+
+                                                    <i class="fa-solid fa-key"></i>
+
                                                 </button>
 
-                                            </div>
+                                                <button type="button"
+                                                        class="acao-desabilitada"
+                                                        title="Você não tem permissão para remover este funcionário"
+                                                        aria-label="Remoção não permitida"
+                                                        disabled>
+
+                                                    <i class="fa-solid fa-trash"></i>
+
+                                                </button>
+
+                                            {% endif %}
+
+                                        </div>
+
 
                                         </td>
 
@@ -256,6 +340,7 @@
                                     {% empty %}
 
                                     <tr>
+
                                         <td colspan="5" style="text-align: center; padding: 30px;">
 
                                             <i class="fa-solid fa-users"></i>
@@ -263,6 +348,7 @@
                                             <p>Nenhum funcionário cadastrado.</p>
 
                                         </td>
+
                                     </tr>
 
                                     {% endfor %}
@@ -276,92 +362,242 @@
                     </div>
 
                     <!-- FORMULÁRIO LATERAL -->
+
                     <aside class="painel-edicao" id="formulario-funcionario">
 
                         <div class="titulo-formulario">
+
                             <i class="fa-solid fa-user"></i>
+
                             <h3>Editar Funcionário</h3>
+
                         </div>
 
-                        <form method="POST">
+                        {% if funcionario_selecionado %}
 
-                            {% csrf_token %}
+                            <!-- FORMULÁRIO DE EDIÇÃO DOS DADOS -->
 
-                            <div class="campo-formulario">
+                            <form method="POST"
+                                  action="{% url 'add_e_ret_funcionario' %}">
 
-                                <label for="nome">Nome</label>
+                                {% csrf_token %}
 
-                                <input type="text"
-                                       id="nome"
-                                       name="nome"
-                                       placeholder="Nome do funcionário"
-                                        value="{{ funcionario_selecionado.usuario.get_full_name|default:'' }}">
+                                <input type="hidden"
+                                       name="acao"
+                                       value="editar">
+
+                                <input type="hidden"
+                                       name="funcionario_id"
+                                       value="{{ funcionario_selecionado.id }}">
+
+                                <!-- NOME -->
+
+                                <div class="campo-formulario">
+
+                                    <label for="nome">Nome</label>
+
+                                    <input type="text"
+                                           id="nome"
+                                           name="nome"
+                                           value="{{ funcionario_selecionado.usuario.get_full_name }}"
+                                           placeholder="Nome do funcionário"
+                                           required>
+
+                                </div>
+
+                                <!-- USUÁRIO -->
+
+                                <div class="campo-formulario">
+
+                                    <label for="usuario">Usuário</label>
+
+                                    <input type="text"
+                                           id="usuario"
+                                           name="usuario"
+                                           value="{{ funcionario_selecionado.usuario.username }}"
+                                           placeholder="Nome de usuário"
+                                           required>
+
+                                </div>
+
+                                <!-- CARGO -->
+
+                                <div class="campo-formulario">
+
+                                    <label for="cargo">Cargo</label>
+
+                                    <select id="cargo" name="cargo" required>
+
+                                        <option value="atendente"
+                                            {% if funcionario_selecionado.cargo == 'atendente' %}
+                                                selected
+                                            {% endif %}>
+                                            Atendente
+                                        </option>
+
+                                        <option value="cozinheiro"
+                                            {% if funcionario_selecionado.cargo == 'cozinheiro' %}
+                                                selected
+                                            {% endif %}>
+                                            Cozinheiro
+                                        </option>
+
+                                        {% if request.user.is_superuser %}
+
+                                            <option value="gerente"
+                                                {% if funcionario_selecionado.cargo == 'gerente' %}
+                                                    selected
+                                                {% endif %}>
+                                                Gerente
+                                            </option>
+
+                                        {% endif %}
+
+                                        <option value="outro"
+                                            {% if funcionario_selecionado.cargo == 'outro' %}
+                                                selected
+                                            {% endif %}>
+                                            Outro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- STATUS -->
+
+                                <div class="campo-status">
+
+                                    <input type="checkbox"
+                                           id="editar-ativo"
+                                           name="ativo"
+                                           {% if funcionario_selecionado.usuario.is_active %}
+                                               checked
+                                           {% endif %}>
+
+                                    <label for="editar-ativo">
+                                        Funcionário ativo
+                                    </label>
+
+                                </div>
+
+                                <!-- SALVAR ALTERAÇÕES -->
+
+                                <button type="submit" class="botao-alterar">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+
+                                    Salvar Alterações
+
+                                </button>
+
+                            </form>
+
+                            <div class="separador-formulario"></div>
+
+                            <!-- ALTERAÇÃO DE SENHA -->
+
+                           <div class="titulo-formulario" id="formulario-senha">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <h3>Alterar Senha</h3>
 
                             </div>
 
-                            <div class="campo-formulario">
+                            <form method="POST"
+                                  action="{% url 'add_e_ret_funcionario' %}">
 
-                                <label for="usuario">Usuário</label>
+                                {% csrf_token %}
 
-                                <input type="text"
-                                       id="usuario"
-                                       name="usuario"
-                                       placeholder="Nome de usuário"
-                                       value="{{ funcionario_selecionado.usuario.username|default:'' }}">
+                                <input type="hidden"
+                                       name="acao"
+                                       value="alterar_senha">
 
-                            </div>
+                                <input type="hidden"
+                                       name="funcionario_id"
+                                       value="{{ funcionario_selecionado.id }}">
 
-                            <div class="campo-formulario">
+                                <div class="campo-formulario">
 
-                                <label for="senha">Nova senha</label>
-
-                                <div class="campo-senha">
+                                    <label for="senha">Nova senha</label>
 
                                     <input type="password"
                                            id="senha"
                                            name="senha"
-                                           placeholder="Deixe em branco para manter">
-
-                                    <i class="fa-solid fa-eye"></i>
+                                           placeholder="Digite a nova senha"
+                                           autocomplete="new-password"
+                                           required>
 
                                 </div>
 
+                                <div class="campo-formulario">
+
+                                    <label for="confirmar-senha">
+                                        Confirmar nova senha
+                                    </label>
+
+                                    <input type="password"
+                                           id="confirmar-senha"
+                                           name="confirmar_senha"
+                                           placeholder="Confirme a nova senha"
+                                           autocomplete="new-password"
+                                           required>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="botao-alterar">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    Alterar Senha
+
+                                </button>
+
+                            </form>
+
+                            <div class="separador-formulario"></div>
+
+                            <!-- REMOVER FUNCIONÁRIO -->
+
+                            <div class="area-remover">
+
+                                <div class="titulo-remover">
+
+                                    <i class="fa-solid fa-trash-can"></i>
+
+                                    <h3>Remover Funcionário</h3>
+
+                                </div>
+
+                                <p>Esta ação não pode ser desfeita.</p>
+
+                                <a href="#modal-remocao"
+                                   class="botao-remover">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                    Remover Funcionário
+
+                                </a>
+
                             </div>
 
-                            <button type="submit"
-                                    class="botao-alterar"
-                                    disabled>
+                        {% else %}
 
-                                <i class="fa-solid fa-lock"></i>
-                                Alterar Senha
+                            <div class="nenhum-funcionario-selecionado">
 
-                            </button>
+                                <i class="fa-solid fa-user-pen"></i>
 
-                        </form>
-
-                        <div class="separador-formulario"></div>
-
-                        <div class="area-remover">
-
-                            <div class="titulo-remover">
-
-                                <i class="fa-solid fa-trash-can"></i>
-                                <h3>Remover Funcionário</h3>
+                                <p>
+                                    Selecione um funcionário na tabela
+                                    para editar seus dados.
+                                </p>
 
                             </div>
 
-                            <p>Esta ação não pode ser desfeita.</p>
-
-                            <button type="button"
-                                    class="botao-remover"
-                                    disabled>
-
-                                <i class="fa-solid fa-trash"></i>
-                                Remover Funcionário
-
-                            </button>
-
-                        </div>
+                        {% endif %}
 
                     </aside>
 
@@ -384,170 +620,306 @@
 
     </div>
 
+    <!-- MODAL DE CADASTRO DE FUNCIONÁRIOS -->
 
-<!-- MODAL DE CADASTRO DE FUNCIONÁRIOS -->
+    <div class="modal-cadastro" id="modal-cadastro">
 
-<div class="modal-cadastro" id="modal-cadastro">
+        <div class="modal-conteudo">
 
-    <div class="modal-conteudo">
+            <div class="modal-cabecalho">
 
-        <div class="modal-cabecalho">
+                <div class="modal-titulo">
 
-            <div class="modal-titulo">
-                <i class="fa-solid fa-user-plus"></i>
-                <h2>Adicionar Funcionário</h2>
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <h2>Adicionar Funcionário</h2>
+
+                </div>
+
+                <a href="#" class="modal-fechar"
+                   aria-label="Fechar janela">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </a>
+
             </div>
 
-            <a href="#" class="modal-fechar"
-               aria-label="Fechar janela">
-                <i class="fa-solid fa-xmark"></i>
-            </a>
+            <p class="modal-descricao">
+                Preencha os dados abaixo para cadastrar um novo funcionário.
+            </p>
+
+            <!-- MENSAGENS DE ERRO DO CADASTRO -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR and 'gerenciamento' not in message.tags %}
+
+                        <div class="mensagem-sistema mensagem-erro"
+                             role="alert">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <span>{{ message }}</span>
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endif %}
+
+            <form method="POST"
+                  action="{% url 'add_e_ret_funcionario' %}">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="acao"
+                       value="adicionar">
+
+                <!-- NOME COMPLETO -->
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-nome">Nome completo</label>
+
+                    <input type="text"
+                           id="cadastro-nome"
+                           name="nome"
+                           placeholder="Digite o nome completo"
+                           required>
+
+                </div>
+
+                <!-- USUÁRIO -->
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-usuario">Usuário</label>
+
+                    <input type="text"
+                           id="cadastro-usuario"
+                           name="usuario"
+                           placeholder="Digite o nome de usuário"
+                           autocomplete="off"
+                           required>
+
+                </div>
+
+                <!-- CARGO -->
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-cargo">Cargo</label>
+
+                    <select id="cadastro-cargo"
+                            name="cargo"
+                            required>
+
+                        <option value="" disabled selected>
+                            Selecione o cargo
+                        </option>
+
+                        <option value="atendente">
+                            Atendente
+                        </option>
+
+                        <option value="cozinheiro">
+                            Cozinheiro
+                        </option>
+
+                        {% if request.user.is_superuser %}
+
+                            <option value="gerente">
+                                Gerente
+                            </option>
+
+                        {% endif %}
+
+                        <option value="outro">
+                            Outro
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- SENHA -->
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-senha">Senha</label>
+
+                    <input type="password"
+                           id="cadastro-senha"
+                           name="senha"
+                           placeholder="Digite a senha"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- CONFIRMAR SENHA -->
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-confirmar-senha">
+                        Confirmar senha
+                    </label>
+
+                    <input type="password"
+                           id="cadastro-confirmar-senha"
+                           name="confirmar_senha"
+                           placeholder="Confirme a senha"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- STATUS -->
+
+                <div class="campo-status">
+
+                    <input type="checkbox"
+                           id="cadastro-ativo"
+                           name="ativo"
+                           checked>
+
+                    <label for="cadastro-ativo">
+                        Funcionário ativo
+                    </label>
+
+                </div>
+
+                <!-- BOTÕES -->
+
+                <div class="modal-acoes">
+
+                    <a href="#" class="modal-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="modal-confirmar">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Cadastrar Funcionário
+
+                    </button>
+
+                </div>
+
+            </form>
 
         </div>
 
-        <p class="modal-descricao">
-            Preencha os dados abaixo para cadastrar um novo funcionário.
-        </p>
-
-        <!-- MENSAGENS DE ERRO -->
-{% if messages %}
-    {% for message in messages %}
-        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
-            <div class="mensagem-sistema mensagem-erro" role="alert">
-                <i class="fa-solid fa-circle-exclamation"></i>
-                <span>{{ message }}</span>
-            </div>
-        {% endif %}
-    {% endfor %}
-{% endif %}
-
-        <form method="POST"
-              action="{% url 'add_e_ret_funcionario' %}">
-
-            {% csrf_token %}
-
-            <input type="hidden" name="acao" value="adicionar">
-
-            <!-- NOME COMPLETO -->
-
-            <div class="campo-formulario">
-                <label for="cadastro-nome">Nome completo</label>
-
-                <input type="text"
-                       id="cadastro-nome"
-                       name="nome"
-                       placeholder="Digite o nome completo"
-                       required>
-            </div>
-
-            <!-- USUÁRIO -->
-
-            <div class="campo-formulario">
-                <label for="cadastro-usuario">Usuário</label>
-
-                <input type="text"
-                       id="cadastro-usuario"
-                       name="usuario"
-                       placeholder="Digite o nome de usuário"
-                       autocomplete="off"
-                       required>
-            </div>
-
-            <!-- CARGO -->
-
-            <div class="campo-formulario">
-                <label for="cadastro-cargo">Cargo</label>
-
-                <select id="cadastro-cargo"
-                        name="cargo"
-                        required>
-
-                    <option value="" disabled selected>
-                        Selecione o cargo
-                    </option>
-
-                    <option value="atendente">Atendente</option>
-
-                    <option value="cozinheiro">Cozinheiro</option>
-
-                    {% if request.user.is_superuser %}
-                        <option value="gerente">Gerente</option>
-                    {% endif %}
-
-                    <option value="outro">Outro</option>
-
-                </select>
-            </div>
-
-            <!-- SENHA -->
-
-            <div class="campo-formulario">
-                <label for="cadastro-senha">Senha</label>
-
-                <input type="password"
-                       id="cadastro-senha"
-                       name="senha"
-                       placeholder="Digite a senha"
-                       autocomplete="new-password"
-                       required>
-            </div>
-
-            <!-- CONFIRMAR SENHA -->
-
-            <div class="campo-formulario">
-                <label for="cadastro-confirmar-senha">
-                    Confirmar senha
-                </label>
-
-                <input type="password"
-                       id="cadastro-confirmar-senha"
-                       name="confirmar_senha"
-                       placeholder="Confirme a senha"
-                       autocomplete="new-password"
-                       required>
-            </div>
-
-            <!-- STATUS -->
-
-            <div class="campo-status">
-
-                <input type="checkbox"
-                       id="cadastro-ativo"
-                       name="ativo"
-                       checked>
-
-                <label for="cadastro-ativo">
-                    Funcionário ativo
-                </label>
-
-            </div>
-
-            <!-- BOTÕES -->
-
-            <div class="modal-acoes">
-
-                <a href="#" class="modal-cancelar">
-                    Cancelar
-                </a>
-
-               
-                <button type="submit"
-                        class="modal-confirmar">
-
-                    <i class="fa-solid fa-user-plus"></i>
-                    Cadastrar Funcionário
-
-                </button>
-
-
-            </div>
-
-        </form>
-
     </div>
 
-</div>
+    <!-- MODAL DE CONFIRMAÇÃO DA REMOÇÃO -->
 
+    {% if funcionario_selecionado %}
+
+        <div class="modal-cadastro modal-remocao"
+             id="modal-remocao"
+             role="dialog"
+             aria-labelledby="titulo-modal-remocao">
+
+            <div class="modal-conteudo">
+
+                <div class="modal-cabecalho">
+
+                    <div class="modal-titulo">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <h2 id="titulo-modal-remocao">
+                            Remover Funcionário
+                        </h2>
+
+                    </div>
+
+                    <a href="#formulario-funcionario"
+                       class="modal-fechar"
+                       aria-label="Fechar janela">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </a>
+
+                </div>
+
+                <p class="modal-descricao">
+
+                    Tem certeza de que deseja remover o funcionário
+
+                    <strong>
+                        {{ funcionario_selecionado.usuario.get_full_name|default:funcionario_selecionado.usuario.username }}
+                    </strong>?
+
+                </p>
+
+                <div class="aviso-remocao">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <p>
+                        Esta ação não pode ser desfeita.
+                        O funcionário perderá definitivamente
+                        o acesso ao sistema.
+                    </p>
+
+                </div>
+
+                <form method="POST"
+                      action="{% url 'add_e_ret_funcionario' %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="acao"
+                           value="remover">
+
+                    <input type="hidden"
+                           name="funcionario_id"
+                           value="{{ funcionario_selecionado.id }}">
+
+                    <input type="hidden"
+                           name="confirmar_remocao"
+                           value="sim">
+
+                    <div class="modal-acoes">
+
+                        <a href="#formulario-funcionario"
+                           class="modal-cancelar">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="modal-confirmar modal-confirmar-remocao">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Confirmar remoção
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% endif %}
 
 </body>
+
 </html>

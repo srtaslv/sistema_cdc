@@ -1137,3 +1137,293 @@ tbody tr:hover {
     padding: 10px 12px;
     font-size: 12px;
 }
+
+
+/* =========================================
+   EDIÇÃO DE FUNCIONÁRIOS
+========================================= */
+
+/* Impedir que a tabela acompanhe a altura do formulário */
+
+.conteudo-funcionarios {
+    align-items: start;
+}
+
+/* Campo de seleção do cargo */
+
+.painel-edicao .campo-formulario select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #e3d7c8;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #4b2c20;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.painel-edicao .campo-formulario select:focus {
+    border-color: #d4680f;
+}
+
+/* Status do funcionário */
+
+.painel-edicao .campo-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 15px 0 20px;
+}
+
+.painel-edicao .campo-status input {
+    width: 16px;
+    height: 16px;
+    accent-color: #d4680f;
+    cursor: pointer;
+}
+
+.painel-edicao .campo-status label {
+    font-size: 13px;
+    color: #4b2c20;
+    cursor: pointer;
+}
+
+/* Mensagem quando nenhum funcionário está selecionado */
+
+.nenhum-funcionario-selecionado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 45px 15px;
+    text-align: center;
+    color: #8b7b6c;
+}
+
+.nenhum-funcionario-selecionado i {
+    font-size: 35px;
+    color: #b5a391;
+}
+
+.nenhum-funcionario-selecionado p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Botões temporariamente desabilitados */
+
+.painel-edicao button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+
+/* =========================================
+   REMOÇÃO DE FUNCIONÁRIOS
+========================================= */
+
+
+/* ÍCONE DE REMOÇÃO NA TABELA */
+
+.acoes-tabela a.acao-excluir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    color: #c52d36;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acoes-tabela a.acao-excluir:hover {
+    color: #92232a;
+    transform: scale(1.15);
+}
+
+
+/* BOTÃO DE REMOÇÃO DO FORMULÁRIO */
+
+.area-remover .botao-remover {
+    text-decoration: none;
+    padding: 12px;
+}
+
+
+/* MODAL DE CONFIRMAÇÃO DA REMOÇÃO */
+
+.modal-remocao .modal-conteudo {
+    max-width: 480px;
+}
+
+
+/* TÍTULO DO MODAL */
+
+.modal-remocao .modal-titulo i {
+    color: #b52d36;
+}
+
+.modal-remocao .modal-titulo h2 {
+    color: #4b2c20;
+}
+
+
+/* DESCRIÇÃO DA REMOÇÃO */
+
+.modal-remocao .modal-descricao {
+    margin-top: 20px;
+    margin-bottom: 18px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.modal-remocao .modal-descricao strong {
+    color: #4b2c20;
+    font-weight: 700;
+}
+
+
+/* AVISO DE EXCLUSÃO DEFINITIVA */
+
+.aviso-remocao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px;
+    margin-bottom: 22px;
+
+    background-color: #fce8e8;
+
+    border: 1px solid #e8b4b4;
+    border-radius: 8px;
+
+    color: #b52d36;
+}
+
+.aviso-remocao i {
+    font-size: 19px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.aviso-remocao p {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+
+/* BOTÃO CONFIRMAR REMOÇÃO */
+
+.modal-remocao .modal-confirmar-remocao {
+    background-color: #b52d36;
+    color: #ffffff;
+}
+
+.modal-remocao .modal-confirmar-remocao:hover {
+    background-color: #92232a;
+}
+
+.modal-remocao .modal-confirmar-remocao:active {
+    background-color: #7d1c23;
+}
+
+
+/* FOCO DOS BOTÕES */
+
+.acao-excluir:focus-visible,
+.botao-remover:focus-visible,
+.modal-remocao a:focus-visible,
+.modal-confirmar-remocao:focus-visible {
+    outline: 2px solid #b52d36;
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVIDADE DO MODAL DE REMOÇÃO */
+
+@media (max-width: 600px) {
+
+    .modal-remocao .modal-conteudo {
+        padding: 20px;
+    }
+
+    .modal-remocao .modal-descricao {
+        font-size: 13px;
+    }
+
+    .aviso-remocao {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .aviso-remocao p {
+        font-size: 12px;
+    }
+
+    .modal-remocao .modal-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .modal-remocao .modal-cancelar,
+    .modal-remocao .modal-confirmar-remocao {
+        width: 100%;
+    }
+}
+
+/* PADRONIZAÇÃO DOS ÍCONES DE AÇÕES */
+
+.acoes-tabela a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 24px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acoes-tabela a:hover {
+    transform: scale(1.15);
+}
+
+/* ÍCONES DE AÇÕES SEM PERMISSÃO */
+
+.acoes-tabela .acao-desabilitada {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 24px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-size: 16px;
+    color: #b9b9b9;
+
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.acoes-tabela .acao-desabilitada:hover {
+    color: #b9b9b9;
+    transform: none;
+    background: transparent;
+}

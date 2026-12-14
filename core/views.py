@@ -489,6 +489,212 @@ def add_e_ret_funcionario(request):
 
         return redirect(endereco_edicao)
 
+
+    # ALTERAR SENHA DO FUNCIONÁRIO
+
+    if (
+        request.method == 'POST'
+        and request.POST.get('acao') == 'alterar_senha'
+    ):
+
+        funcionario_id = request.POST.get('funcionario_id')
+
+        try:
+            funcionario_id = int(funcionario_id)
+
+            if funcionario_id <= 0:
+                return redirect('add_e_ret_funcionario')
+
+        except (ValueError, TypeError):
+            return redirect('add_e_ret_funcionario')
+
+        funcionario = get_object_or_404(
+            Funcionario.objects.select_related('usuario'),
+            pk=funcionario_id
+        )
+
+        # VERIFICAR PERMISSÕES
+
+        if not pode_gerenciar_funcionario(usuario, funcionario):
+
+            messages.error(
+                request,
+                'Você não tem permissão para alterar a senha desse funcionário.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect('add_e_ret_funcionario')
+
+        # RECEBER AS SENHAS DO FORMULÁRIO
+
+        senha = request.POST.get('senha', '')
+        confirmar_senha = request.POST.get('confirmar_senha', '')
+
+        erros = []
+
+        endereco_edicao = (
+            reverse('add_e_ret_funcionario')
+            + f'?funcionario={funcionario.pk}'
+        )
+
+        # VERIFICAR CAMPOS OBRIGATÓRIOS
+
+        if not senha or not confirmar_senha:
+
+            erros.append(
+                'Preencha os dois campos de senha.'
+            )
+
+        # VERIFICAR SE AS SENHAS SÃO IGUAIS
+
+        elif senha != confirmar_senha:
+
+            erros.append(
+                'As senhas informadas não são iguais.'
+            )
+
+        else:
+
+            # VALIDAR SEGURANÇA DA NOVA SENHA
+
+            try:
+
+                validate_password(
+                    senha,
+                    user=funcionario.usuario
+                )
+
+            except ValidationError as erro:
+
+                erros.extend(erro.messages)
+
+            # IMPEDIR A REUTILIZAÇÃO DA SENHA ATUAL
+
+            if funcionario.usuario.check_password(senha):
+
+                erros.append(
+                    'A nova senha deve ser diferente da senha atual.'
+                )
+
+        # EXIBIR MENSAGENS DE ERRO
+
+        if erros:
+
+            for erro in erros:
+
+                messages.error(
+                    request,
+                    erro,
+                    extra_tags='gerenciamento'
+                )
+
+            return redirect(endereco_edicao)
+
+        # SALVAR A NOVA SENHA COM SEGURANÇA
+
+        funcionario.usuario.set_password(senha)
+
+        funcionario.usuario.save(
+            update_fields=['password']
+        )
+
+        # ALTERAÇÃO REALIZADA COM SUCESSO
+
+        messages.success(
+            request,
+            'Senha do funcionário alterada com sucesso!'
+        )
+
+        return redirect(endereco_edicao)
+
+
+    # REMOVER FUNCIONÁRIO
+
+    if (
+        request.method == 'POST'
+        and request.POST.get('acao') == 'remover'
+    ):
+
+        funcionario_id = request.POST.get('funcionario_id')
+
+        try:
+
+            funcionario_id = int(funcionario_id)
+
+            if not 0 < funcionario_id <= 9223372036854775807:
+                return redirect('add_e_ret_funcionario')
+
+        except (ValueError, TypeError):
+
+            return redirect('add_e_ret_funcionario')
+
+        funcionario = get_object_or_404(
+            Funcionario.objects.select_related('usuario'),
+            pk=funcionario_id
+        )
+
+        # VERIFICAR PERMISSÕES
+
+        if not pode_gerenciar_funcionario(usuario, funcionario):
+
+            messages.error(
+                request,
+                'Você não tem permissão para remover esse funcionário.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect('add_e_ret_funcionario')
+
+        # VERIFICAR CONFIRMAÇÃO DA REMOÇÃO
+
+        if request.POST.get('confirmar_remocao') != 'sim':
+
+            messages.error(
+                request,
+                'É necessário confirmar a remoção do funcionário.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect(
+                reverse('add_e_ret_funcionario')
+                + f'?funcionario={funcionario.pk}'
+            )
+
+        # GUARDAR O NOME DO FUNCIONÁRIO
+
+        nome_funcionario = (
+            funcionario.usuario.get_full_name()
+            or funcionario.usuario.username
+        )
+
+        # REMOVER A CONTA DO USUÁRIO
+
+        try:
+
+            with transaction.atomic():
+
+                funcionario.usuario.delete()
+
+        except IntegrityError:
+
+            messages.error(
+                request,
+                'Não foi possível remover o funcionário devido a registros relacionados.',
+                extra_tags='gerenciamento'
+            )
+
+            return redirect('add_e_ret_funcionario')
+
+        # REMOÇÃO REALIZADA COM SUCESSO
+
+        messages.success(
+            request,
+            f'O funcionário "{nome_funcionario}" foi removido com sucesso!'
+        )
+
+        return redirect('add_e_ret_funcionario')
+
+
     # SELECIONAR FUNCIONÁRIO PARA EDIÇÃO
 
     funcionario_id = request.GET.get('funcionario')
@@ -518,7 +724,8 @@ def add_e_ret_funcionario(request):
 
             messages.error(
                 request,
-                'Você não tem permissão para gerenciar esse funcionário.'
+                'Você não tem permissão para gerenciar esse funcionário.',
+                extra_tags='gerenciamento'
             )
 
             return redirect('add_e_ret_funcionario')
@@ -533,6 +740,14 @@ def add_e_ret_funcionario(request):
         'usuario__username'
     )
 
+     # VERIFICAR PERMISSÕES DOS BOTÕES DE AÇÕES
+
+    for funcionario in funcionarios:
+
+        funcionario.pode_gerenciar = pode_gerenciar_funcionario(
+            usuario,
+            funcionario
+        )
     contexto = {
         'funcionarios': funcionarios,
         'funcionario_selecionado': funcionario_selecionado,
