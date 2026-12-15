@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -20,8 +19,9 @@
 
     <link rel="stylesheet" href="{% static 'css/paginainicial.css' %}">
     <link rel="stylesheet" href="{% static 'css/loc.css' %}">
-    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}?v=1000">
-    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}?v=1000">
+    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}?v=1001">
+
+</head>
 
 <body>
 
@@ -138,105 +138,40 @@
 
                 </div>
 
+                <!-- LISTA DE PROMOCOES -->
+
                 <div class="lista-promocoes">
 
-                    <!-- PRIMEIRA PROMOCAO -->
+                    {% for promocao in promocoes %}
 
-                    <article class="oferta-card">
+                        <article class="oferta-card">
 
-                {% for promocao in promocoes %}
+                            {% if promocao.imagem %}
 
-                    <article class="promocao-card">
+                                <img src="{{ promocao.imagem.url }}"
+                                     alt="{{ promocao.titulo }}">
 
-                        {% if promocao.imagem %}
-                            <img
-                                src="{{ promocao.imagem.url }}"
-                                alt="{{ promocao.titulo }}"
-                            >
-                        {% endif %}
+                            {% endif %}
 
-                        <div class="faixa-promocao faixa-amarela">
+                            <div class="oferta-titulo {% cycle 'oferta-amarela' 'oferta-verde' 'oferta-rosa' %}">
 
-                            <h3>{{ promocao.titulo }}</h3>
+                                <i class="fa-solid fa-percent"></i>
 
-                        </div>
+                                <h3>{{ promocao.titulo }}</h3>
 
-                        <p>{{ promocao.descricao }}</p>
+                            </div>
 
-                        <span class="enfeite amarelo">〰〰〰</span>
+                            <p>{{ promocao.descricao }}</p>
 
-                    </article>
+                        </article>
 
-                {% empty %}
+                    {% empty %}
 
-                    <p>Nenhuma promoção disponível no momento.</p>
-
-                {% endfor %}
-
-            </div>
-                        <img src="{% static 'img/cervejas.jpg' %}"
-                             alt="Imagem da primeira promoção">
-
-                        <div class="oferta-titulo oferta-amarela">
-
-                            <i class="fa-solid fa-percent"></i>
-
-                            <h3>Promoção Especial</h3>
-
-                        </div>
-
-                        <p>
-                            Consulte as condições da promoção
-                            com nossa equipe.
+                        <p class="sem-promocoes">
+                            Nenhuma promoção disponível no momento.
                         </p>
 
-                    </article>
-
-                    <!-- SEGUNDA PROMOCAO -->
-
-                    <article class="oferta-card">
-
-                        <img src="{% static 'img/caipirinhas.jpg' %}"
-                             alt="Imagem da segunda promoção">
-
-                        <div class="oferta-titulo oferta-verde">
-
-                            <i class="fa-solid fa-glass-water"></i>
-
-                            <h3>Bebidas e Refeições</h3>
-
-                        </div>
-
-                        <p>
-                            Consulte as opções e condições
-                            disponíveis com nossa equipe.
-                        </p>
-
-                    </article>
-
-                    <!-- TERCEIRA PROMOCAO -->
-
-                    <article class="oferta-card">
-
-                        <img src="{% static 'img/refeicao.jpg' %}"
-                             alt="Refeição servida com peixe e acompanhamentos">
-
-                        <div class="oferta-titulo oferta-rosa">
-
-                            <i class="fa-solid fa-utensils"></i>
-
-                            <h3>Refeições Especiais</h3>
-
-                        </div>
-
-                        <p>
-                            Peça uma de nossas refeições
-                            e ganhe um refri ou uma água
-                            na compra de qualquer prato
-                            do cardápio.
-                        </p>
-
-                    </article>
+                    {% endfor %}
 
                 </div>
 
@@ -305,4 +240,5 @@
     </footer>
 
 </body>
+
 </html>
