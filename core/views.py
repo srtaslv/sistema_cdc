@@ -795,7 +795,11 @@ def reserva_sucesso(request):
 
 
 def promocoes(request):
-    return render(request, 'promocoes.html')
+    promocoes = Promocao.objects.filter(ativa=True)
+
+    return render(request, 'promocoes.html', {
+        'promocoes': promocoes
+    })
 
 
 @login_required(login_url='pagina_funcionario')
