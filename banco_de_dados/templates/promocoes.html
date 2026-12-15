@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -11,97 +12,137 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}">
-</head>
+    <link rel="stylesheet" href="{% static 'css/paginainicial.css' %}">
+    <link rel="stylesheet" href="{% static 'css/loc.css' %}">
+    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}?v=1000">
+    <link rel="stylesheet" href="{% static 'css/promocoes.css' %}?v=1000">
 
 <body>
 
-
+    <!-- CABECALHO -->
 
     <header class="header">
 
         <div class="logo">
-             <img src="{% static 'img/logo.png' %}" alt="Logo Cabana da Carol">
 
-            <div class="logo-texto">
+            <img src="{% static 'img/logo.png' %}"
+                 alt="Logo da Cabana da Carol">
+
+            <div class="texto-logo">
+
                 <h1>Cabana da Carol</h1>
 
                 <p>
                     <i class="fa-solid fa-location-dot"></i>
-                    Praia de Amor - Praia da Pipa
+                    Praia do Amor - Praia da Pipa
                 </p>
+
             </div>
+
         </div>
 
-        
-<nav>
+        <nav>
 
-    <a href="{% url 'pagina_inicial' %}">
-        <i class="fa-solid fa-house"></i>
-        Início
-    </a>
+            <a href="{% url 'pagina_inicial' %}">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </a>
 
-    <a href="{% url 'cardapio' %}">
-        <i class="fa-solid fa-utensils"></i>
-        Cardápio Digital
-    </a>
+            <a href="{% url 'cardapio' %}">
+                <i class="fa-solid fa-utensils"></i>
+                Cardápio Digital
+            </a>
 
-    <a href="{% url 'promocoes' %}" class="ativo">
-        <i class="fa-solid fa-percent"></i>
-        Promoções
-    </a>
+            <a href="{% url 'pagina_localizacao' %}">
+                <i class="fa-solid fa-location-dot"></i>
+                Localização
+            </a>
 
-    <a href="{% url 'cadastrar_reserva' %}">
-        <i class="fa-regular fa-calendar-days"></i>
-        Reservas
-    </a>
+            <a href="{% url 'pagina_contatos' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contato
+            </a>
 
-    <a href="{% url 'pagina_contatos' %}">
-        <i class="fa-solid fa-phone"></i>
-        Contato
-    </a>
-</nav>
+            <a href="{% url 'cadastrar_reserva' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Reservas
+            </a>
 
-<a href="#" class="entrar">
-    <i class="fa-solid fa-user"></i>
-    Entrar
-</a>
-</header>
+        </nav>
 
+        <a href="{% url 'pagina_inicial' %}" class="entrar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar
+        </a>
 
-    <!-- CONTEÚDO DE PROMOÇÕES -->
+    </header>
 
-    <main class="pagina-promocoes">
+    <!-- CONTEUDO PRINCIPAL -->
 
-        <section class="promocoes-conteudo">
+    <main class="conteudo">
 
-            <div class="promocoes-titulo">
+        <section class="area-localizacao area-promocoes">
 
-                <h2>Promoções</h2>
+            <!-- TEXTO DE BOAS-VINDAS -->
 
-                <div class="titulo-sublinhado"></div>
+            <div class="texto-boas-vindas">
 
-                <p>
-                    Sabores incríveis, preços especiais<br>
-                    para você aproveitar ainda mais!
+                <p class="bem-vindo">Bem-vindo à</p>
+
+                <h2>Cabana da Carol!</h2>
+
+                <svg class="icone-gaivota"
+                     viewBox="0 0 100 35"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <path d="M5 28 C20 10 45 12 50 20 C55 12 80 10 95 28 C75 16 55 18 50 24 C45 18 25 16 5 28 Z"
+                          fill="#002b66"></path>
+
+                </svg>
+
+                <p class="descricao">
+                    Sinta o melhor da Praia do Amor<br>
+                    com boa comida, bons drinks e<br>
+                    uma vista inesquecível.
                 </p>
 
-                <div class="sol-promocoes">
-                    <span>〰</span>
-                    <i class="fa-regular fa-sun"></i>
-                    <span>〰</span>
-                </div>
+                <div class="sol">☼</div>
 
             </div>
 
+            <!-- PAINEL DE PROMOCOES -->
 
-            <div class="promocoes-cards">
+            <section class="painel-promocoes">
+
+                <div class="cabecalho-promocoes">
+
+                    <div class="icone-promocoes">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+
+                    <h2>Nossas Promoções</h2>
+
+                    <div class="detalhe-titulo"></div>
+
+                    <p>
+                        Sabores incríveis, preços especiais
+                        para você aproveitar ainda mais!
+                    </p>
+
+                </div>
+
+                <div class="lista-promocoes">
+
+                    <!-- PRIMEIRA PROMOCAO -->
+
+                    <article class="oferta-card">
 
                 {% for promocao in promocoes %}
 
@@ -133,14 +174,81 @@
                 {% endfor %}
 
             </div>
+                        <img src="{% static 'img/cervejas.jpg' %}"
+                             alt="Imagem da primeira promoção">
+
+                        <div class="oferta-titulo oferta-amarela">
+
+                            <i class="fa-solid fa-percent"></i>
+
+                            <h3>Promoção Especial</h3>
+
+                        </div>
+
+                        <p>
+                            Consulte as condições da promoção
+                            com nossa equipe.
+                        </p>
+
+                    </article>
+
+                    <!-- SEGUNDA PROMOCAO -->
+
+                    <article class="oferta-card">
+
+                        <img src="{% static 'img/caipirinhas.jpg' %}"
+                             alt="Imagem da segunda promoção">
+
+                        <div class="oferta-titulo oferta-verde">
+
+                            <i class="fa-solid fa-glass-water"></i>
+
+                            <h3>Bebidas e Refeições</h3>
+
+                        </div>
+
+                        <p>
+                            Consulte as opções e condições
+                            disponíveis com nossa equipe.
+                        </p>
+
+                    </article>
+
+                    <!-- TERCEIRA PROMOCAO -->
+
+                    <article class="oferta-card">
+
+                        <img src="{% static 'img/refeicao.jpg' %}"
+                             alt="Refeição servida com peixe e acompanhamentos">
+
+                        <div class="oferta-titulo oferta-rosa">
+
+                            <i class="fa-solid fa-utensils"></i>
+
+                            <h3>Refeições Especiais</h3>
+
+                        </div>
+
+                        <p>
+                            Peça uma de nossas refeições
+                            e ganhe um refri ou uma água
+                            na compra de qualquer prato
+                            do cardápio.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
         </section>
 
     </main>
 
+    <!-- RODAPE -->
 
-    <!-- RODAPÉ COMPARTILHADO -->
-
-    <footer id="contato">
+    <footer class="rodape-localizacao">
 
         <div class="informacao">
 
@@ -148,12 +256,12 @@
                 <i class="fa-solid fa-location-dot"></i>
             </div>
 
-            <div>
+            <div class="texto-footer">
+
                 <h4>Onde estamos</h4>
-                <p>
-                    Praia de Amor<br>
-                    Praia da Pipa/RN
-                </p>
+
+                <p>Praia do Amor<br>Praia da Pipa/RN</p>
+
             </div>
 
         </div>
@@ -166,9 +274,12 @@
                 <i class="fa-brands fa-instagram"></i>
             </div>
 
-            <div>
+            <div class="texto-footer">
+
                 <h4>Siga nosso Instagram</h4>
-                <p>@cabanadacarolrestaurantepipa</p>
+
+                <p>@cabanadacarolbeachbarpipa</p>
+
             </div>
 
         </div>
@@ -181,9 +292,12 @@
                 <i class="fa-brands fa-whatsapp"></i>
             </div>
 
-            <div>
+            <div class="texto-footer">
+
                 <h4>Fale conosco</h4>
-                <p>(84) 98151-2346 - Cecília</p>
+
+                <p>(84) 98151-2346 - Cecilia</p>
+
             </div>
 
         </div>
@@ -191,5 +305,4 @@
     </footer>
 
 </body>
-
 </html>
