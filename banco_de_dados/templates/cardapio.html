@@ -1,26 +1,93 @@
-
 {% load static %}
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardápio | Cabana da Carol</title>
-    <link rel="stylesheet" href="{% static 'css/cardapio.css' %}">
+
+    <title>Cardápio Digital | Cabana da Carol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/cardapio.css' %}?v=1003">
 </head>
+
 <body>
 
-<header class="cabecalho">
-    <a href="/" class="logo">Cabana da Carol</a>
-    <a href="/" class="voltar">← Voltar ao início</a>
-</header>
+    <header class="header">
+
+        <div class="logo">
+
+            <img src="{% static 'img/logo.png' %}" alt="Logo da Cabana da Carol">
+
+            <div class="texto-logo">
+                <h1>Cabana da Carol</h1>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Praia do Amor - Praia da Pipa
+                </p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="{% url 'pagina_inicial' %}">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </a>
+
+            <a href="{% url 'cardapio' %}" class="ativo">
+                <i class="fa-solid fa-utensils"></i>
+                Cardápio Digital
+            </a>
+
+            <a href="{% url 'pagina_localizacao' %}">
+                <i class="fa-solid fa-location-dot"></i>
+                Localização
+            </a>
+
+            <a href="{% url 'pagina_contatos' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contato
+            </a>
+
+            <a href="{% url 'cadastrar_reserva' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Reservas
+            </a>
+
+        </nav>
+
+        <a href="{% url 'pagina_inicial' %}" class="voltar">
+        <i class="fa-solid fa-arrow-left"></i>
+         Voltar
+        </a>
+
+    </header>
 
 <main>
     <section class="introducao">
-        <p class="subtitulo">SABORES À BEIRA-MAR</p>
-        <h1>Cabana da Carol</h1>
-        <p>Nosso Cardápio</p>
-    </section>
+
+    <p class="subtitulo">SABORES À BEIRA-MAR</p>
+
+    <div class="icone-cardapio">
+        <i class="fa-solid fa-utensils"></i>
+    </div>
+
+    <h1>Cardápio Digital</h1>
+
+    <p>Conheça os sabores da Cabana da Carol.</p>
+</section>
 
     <nav class="categorias" aria-label="Categorias do cardápio">
         <a href="#refeicoes">1. Refeições</a>
@@ -299,10 +366,52 @@
 
 </main>
 
-<footer>
-    <p>Cabana da Carol · Sabores que combinam com o mar</p>
-</footer>
+    <footer class="rodape-localizacao">
+
+        <div class="informacao">
+
+            <div class="icone-footer local">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="texto-footer">
+                <h4>Onde estamos</h4>
+                <p>Praia do Amor<br>Praia da Pipa/RN</p>
+            </div>
+
+        </div>
+
+        <div class="separador"></div>
+
+        <div class="informacao">
+
+            <div class="icone-footer instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+
+            <div class="texto-footer">
+                <h4>Siga nosso Instagram</h4>
+                <p>@cabanadacarolbeachbarpipa</p>
+            </div>
+
+        </div>
+
+        <div class="separador"></div>
+
+        <div class="informacao">
+
+            <div class="icone-footer whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <div class="texto-footer">
+                <h4>Fale conosco</h4>
+                <p>(84) 98151-2346 - Cecília</p>
+            </div>
+
+        </div>
+
+    </footer>
 
 </body>
 </html>
-
